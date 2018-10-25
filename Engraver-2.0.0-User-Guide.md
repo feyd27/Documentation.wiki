@@ -36,4 +36,15 @@ The user will be shown application information and basic help, flags and options
 
 ![](https://i.imgur.com/BcaeSEW.png)
 
+Users can see the list of flags and options by typing "engraver" followed by "Enter".
 
+### 5. Plotting options and flags
+
+The usage of Engrave doesn't require a configuration step
+
+**Options**
+In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started, and the starting nonce number.
+When the starting nonce number is determined, users should be aware that overlapping plots reduce the effective size of the plot, so they should provide this parameter with care.
+
+
+15658436266575756999
