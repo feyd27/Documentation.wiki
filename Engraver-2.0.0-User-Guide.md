@@ -1,8 +1,10 @@
-# Engraver - a Burst plotter written in Rust
+# Engraver - a Burst plotter written in Rust 
 ## User Guide
 
+![](https://i.imgur.com/vvgugZ4.png)
+
 ### 1. Introduction
-The Engraver is the reference Burstcoin (or Burst) cross-platform plotting software, endorsed by the PoC Consortium (herein after referred to as "PoCC"), created to further improve and optimize Burst plot file creation.
+The Engraver is the reference Burstcoin (or Burst) cross-platform plotting software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors), created to further improve and optimize Burst plot file creation.
 
 Distinctive features of the Engraver are:
 
@@ -12,13 +14,13 @@ Distinctive features of the Engraver are:
 This document accommodates Engraver version 2.0.0, which is released under the GNU General Public License v3.0.
 
 ### 2. Requirements
-Engraver can run and has been tested on 64-bit operating systems: Windows, Linux, Unix and MacOS.
+Engraver can run and has been tested on 32 and 64-bit operating systems: Windows, Linux, Unix and MacOS.
 
 ### 3. Prerequisites
-In order to create plot files for mining Burst, users have to have an active Burst account and designated storage space.  As it is outside the scope of this document to provide further details on necessary steps that precede the creation of plot files, users are advised to familiarize themselves with the concept of creating plot files [using the Burst Wiki](https://burstwiki.org/wiki/Technical_information_to_create_plot_files).
+In order to create plot files for mining Burst, users have to have an active Burst account and designated storage space.  As it is outside the scope of this document to provide further details on necessary steps that precede the creation of plot files, users are advised to familiarize themselves with the concept of creating plot files [using the information in the Burst Wiki](https://burstwiki.org/wiki/Technical_information_to_create_plot_files).
 
 ### 4. Installation
-Engraver is available for download at the dedicated Engraver page of the PoC-Consortium GitHub repository. The page currently offers 3 compiled versions of the application:
+Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 3 compiled versions of the application:
 
 * engraver-2.0.0-x86_64-pc-windows-msvc.zip - for Windows systems
 * engraver-2.0.0-x86_64-unknown-linux-gnu.zip - for Linux systems
@@ -28,8 +30,8 @@ The application source code is also available for download and can be used after
 
 Engraver is a command-line executable and comes with no graphical user interface.
 After the downloaded archive has been unpacked or the application locally compiled, users should run the command prompt.
-On Windows systems, the command prompt is run by: clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS***-drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
-NB: Administrative privileges are required to fast allocate disk space on NTFS-drives. Without, the diskspace for the plot file will be initialized with zeros, a process that might take several hours.
+On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS*** drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
+Administrative privileges are required to quickly allocate disk space on NTFS drives. Without administrator privileges, the disk space for the plot file will be initialized with zeros, a process that might take several hours.
 
 ![](https://i.imgur.com/52YUfnU.png)
 
@@ -49,45 +51,46 @@ The usage of Engraver doesn't require a separate configuration step - all option
 
 -s, --sn: Starting nonce i.e. the lowest nonce number that will be used to create the plot file _(mandatory)_
 
-In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started, the starting nonce and the number of nonces to be plotted. The plot file name will show this information as well, format is: numeric account ID_starting nonce_number of nonces.
+In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started, the starting nonce and the number of nonces to be plotted. The plot file name will show this information as well, format is: `numeric account ID_starting nonce_number of nonces`.
 
-Users should be aware that overlapping plots reduce the effective size of the plot, so they should provide these parameter with care. 
-A strategy to work out start numbers and number of nonces could be this:
+Users should be aware that overlapping plots reduce the effective size of the plot, so they should provide these parameters with care. 
+
+A strategy to work out start nonce numbers and number of nonces for plotting could be:
 
 For the first plot file(0): 
 - start nonce(0) = 0 
-- number of nonces(0) = disk space you want to use for plot file(0) in MiB times 4
+- number of nonces(0) = disk space to be used for plot file(0) in MiB times 4
 
 For the next plot file (i)
 - start nonce(i) = start nonce(i-1) + number of nonces(i-1)
-- number of nonces(i) = disk space you want to use for file(i) in 4 x MiB times 4
+- number of nonces(i) = disk space to be used for file(i) in 4 x MiB times 4
 
-Example: you want to create your first two 10Gib plot files:
-First file:
+Example: to create the first two 10Gib plot files:
+The first file:
 - start nonce(0) = 0 
 - number of nonces(0) = 40960 (10GiB = 10240 MiB = 40960 nonces)
 
-resulting file name: numeric ID_0_40960
+Resulting file name: numeric ID_0_40960
 
-Second file:
+The second file:
 - start nonce(1) = 0 + 40960 = 40960
 - number of nonces(1) = 40960 (10GiB = 10240 MiB = 40960 nonces)
 
-resulting filename : numeric ID_40960_40960
+Resulting file name : numeric ID_40960_40960
 
 -n, --n: the number of nonces to be plotted _(mandatory)_
 
-If this option is set to zero, the plot file will have as many nonces as can fit onto the drive
+If this option is set to zero, the plot file will have as many nonces as can fit onto the drive.
 
 -p, --path: defines the path to the destination folder where the plot file will be stored _(optional)_
 
 If the path is omitted, the plot file will be created in the working directory from where Engraver has been called.
 
--m, --mem: maximum amount of RAM memory to be use for plotting. You can either define just a number that will be interpreted as bytes or add a unit suffix, e.g. "-- mem 4GiB"
+-m, --mem: maximum amount of RAM memory to be use for plotting. If the unit is not provided, the number will be interpreted as bytes. If the user provides the suffix, it will be interpreted as the unit: e.g. "-- mem 4GiB"
 
 Supported suffixes are: B, KiB, MiB, GiB, TiB, PiB, EiB, KB, MB, GB, TB, PB, EB
 
-If omitted, Engraver will use up to all available memory
+If the option is omitted, Engraver will use all available memory.
 
 -c, --cpu: maximum number of CPU threads to use for plotting (default: all) _(optional)_
 
@@ -99,9 +102,9 @@ Available flags are:
 
 -d, --ddio: diables direct I/O if used. Direct IO usage bypasses the OS caching layer.
 
--a, --daio: disables asynchronous writing (single buffer mode).
+-a, --daio: disables asynchronous writing (single buffer mode). In asynchronous write mode, the buffer is halved - half of it is used for writing, the other half for generating Shabal256 hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
 
--l, --prio: if used, Engraver will run as a low priority process (useful if you mine while plotting).
+-l, --prio: if used, Engraver will run as a low priority process (useful if e.g. the miner runs while plotting).
 
 -q, --quiet: runs Engraver in non-verbose mode (without messages).
 
@@ -117,7 +120,7 @@ To start plotting, users will type "engraver" with desired flags and options in 
 
 Example:  `engraver --quiet --path C:\plot --cpu 4 --id 15658436266575756999 --sn 0 --n 666` will:
 
-- start the Engraver in non-verbose  mode (flag -q)
+- start the Engraver in non-verbose  mode (flag --quiet)
 
 - store the resulting plot file into folder 'plot' on C drive
 
@@ -129,14 +132,14 @@ Example:  `engraver --quiet --path C:\plot --cpu 4 --id 15658436266575756999 --s
 
 - number of nonces will be 666
 
-result plot file: 15658436266575756999_0_666
+The result plot file: 15658436266575756999_0_666
 
 After typing in the command as shown above, the plotter will start plotting. Depending on options and flags, the view will be different:
 
-![](https://i.imgur.com/c7VozY8.png)
+![](https://i.imgur.com/Bhi5Rnt.png)
 Plotting without the 'quiet' flag.
 
-![](https://i.imgur.com/bDZlCgZ.png)
+![](https://i.imgur.com/j7Cv3Mg.png)
 The part of the screenshot marked with red shows the screen output of Engraver when the 'quiet' flag is used. The part of the screenshot marked with green shows the screen output when the 'quiet' flag is not used.
 
 ### 7. Compiling
