@@ -4,13 +4,13 @@
 ![](https://i.imgur.com/vvgugZ4.png)
 
 ### Contents
-[1. Introduction](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#1-introduction)
-[2. Requirements](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#2-requirements)
-##### 3. Prerequisites
-##### 4. Installation
-##### 5. Plotting options and flags
-##### 6. Plotting
-##### 7. Compiling
+#### [1. Introduction](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#1-introduction)
+#### [2. Requirements](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#2-requirements)
+#### [3. Prerequisites](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#3-prerequisites)
+#### [4. Installation](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#4-installation)
+#### [5. Plotting options and flags](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#5-plotting-options-and-flags)
+#### [6. Plotting](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#6-plotting)
+#### [7. Compiling](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#7-compiling)
 
 ### 1. Introduction
 The Engraver is the reference Burstcoin (or Burst) cross-platform plotting software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors), created to further improve and optimize Burst plot file creation.
