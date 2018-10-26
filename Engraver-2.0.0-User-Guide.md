@@ -4,7 +4,7 @@
 ![](https://i.imgur.com/vvgugZ4.png)
 
 #### Contents
-[1. Introduction](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide/_edit#1-introduction-1)
+[1. Introduction](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide/#1-introduction-1)
 ##### 2. Requirements
 ##### 3. Prerequisites
 ##### 4. Installation
