@@ -3,9 +3,9 @@
 
 ![](https://i.imgur.com/vvgugZ4.png)
 
-#### Contents
-[1. Introduction](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide/#1-introduction-1)
-##### 2. Requirements
+### Contents
+[1. Introduction](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#1-introduction)
+[2. Requirements](https://github.com/feyd27/Documentation/wiki/Engraver-2.0.0-User-Guide#2-requirements-1)
 ##### 3. Prerequisites
 ##### 4. Installation
 ##### 5. Plotting options and flags
