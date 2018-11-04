@@ -4,15 +4,15 @@
 ![](https://i.imgur.com/vvgugZ4.png)
 
 ### Contents
-#### [1. Introduction](Engraver-2.0.X-User-Guide#1-introduction)
-#### [2. Requirements](Engraver-2.0.X-User-Guide#2-requirements-1)
-#### [3. Prerequisites](Engraver-2.0.X-User-Guide#3-prerequisites-1)
-#### [4. Installation](Engraver-2.0.X-User-Guide#4-installation-1)
-#### [Command line interface instructions](Engraver-2.0.X-User-Guide#command-line-interface-instructions-1)
-#### [5. Plotting options and flags](Engraver-2.0.X-User-Guide#5-plotting-options-and-flags-1)
-#### [6. Plotting](Engraver-2.0.X-User-Guide#6-plotting-1)
-#### [7. Compiling](Engraver-2.0.X-User-Guide#7-compiling-1)
-#### [Instructions for graphical user interface (Windows only)](Engraver-2.0.X-User-Guide#instructions-for-graphical-user-interface-windows-only-1)
+#### [1. Introduction](Engraver-2.0.4-User-Guide#1-introduction)
+#### [2. Requirements](Engraver-2.0.4-User-Guide#2-requirements-1)
+#### [3. Prerequisites](Engraver-2.0.4-User-Guide#3-prerequisites-1)
+#### [4. Installation](Engraver-2.0.4-User-Guide#4-installation-1)
+#### [Command line interface instructions](Engraver-2.0.4-User-Guide#command-line-interface-instructions-1)
+#### [5. Plotting options and flags](Engraver-2.0.4-User-Guide#5-plotting-options-and-flags-1)
+#### [6. Plotting](Engraver-2.0.4-User-Guide#6-plotting-1)
+#### [7. Compiling](Engraver-2.0.4-User-Guide#7-compiling-1)
+#### [Instructions for graphical user interface (Windows only)](Engraver-2.0.4-User-Guide#instructions-for-graphical-user-interface-windows-only-1)
 
 ### 1. Introduction
 The Engraver is the reference Burstcoin (or Burst) cross-platform plotting software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors), created to further improve and optimize Burst plot file creation.
@@ -35,10 +35,10 @@ In order to create plot files for mining Burst, users have to have an active Bur
 ### 4. Installation
 Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 4 compiled versions of the application:
 
-* engraver-2.0.0-x86_64-pc-windows-msvc.zip - for Windows systems (command-line interface)
-* engraver-2.0.0-x86_64-unknown-linux-gnu.zip - for Linux systems (command-line interface)
-* engraver-2.0.0-x86_64-apple-darwin.zip - for MacOS systems (command-line interface)
-* engraver-2.0.3dev-x86_64-pc-windows-msvc-gui - for Windows systems - graphical user interface
+* engraver-2.0.4-x86_64-pc-windows-msvc.zip - for Windows systems (command-line interface)
+* engraver-2.0.4-x86_64-unknown-linux-gnu.zip - for Linux systems (command-line interface)
+* engraver-2.0.4-x86_64-apple-darwin.zip - for MacOS systems (command-line interface)
+* engraver-2.0.4-x86_64-pc-windows-msvc-gui.zip - for Windows systems - graphical user interface
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
@@ -181,7 +181,7 @@ Binaries are in target/debug or target/release depending on optimization.
 
 Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
 
-![](https://i.imgur.com/PY7YWbr.png)
+![](https://i.imgur.com/Q2U8LQf.png)
 
 ### Basic settings
 
@@ -191,7 +191,7 @@ Basic settings include the minimum of setting and information that has to be pro
 * Output Folder: the folder on the system where the resulting file will be stored. Use the "Browse" button to navigate to the desired location,
 * Drive Info: refers to the information of the destination drive. The drive information is populated after the user has selected the output folder,
 
-![](https://i.imgur.com/UbsrTQd.png)
+![](https://i.imgur.com/IhC9bag.png)
 
 The drive info includes the free space on the destination drive, maximum number of nonces that can be stored onto the available space and the logical sector size.
 
@@ -213,7 +213,7 @@ Note that Engraver performs rounding of plot file size depending on the size of 
 
 The advanced settings tab includes the following options:
 
-![](https://i.imgur.com/ZI3ylYp.png)
+![](https://i.imgur.com/pOtgJMb.png)
 
 * CPU: in order to enable CPU settings, check the "Thread limit" checkbox, which will allow the setting of the desired number of CPU threads to be used for plotting. If the setting is left unchecked, the maximum available threads will be used.
 
@@ -229,7 +229,7 @@ b) Async I/O if checked disables asynchronous writing (single buffer mode). In a
 
 After all desired parameters have been set, the "Start Plotting" button with initiate the plot file creation. 
 
-![](https://i.imgur.com/Xq5ZxoQ.png)
+![](https://i.imgur.com/T2sAXlS.png)
 
 The plotting can be stopped, by clicking the "Stop Plotting" button. After the confirmation, the plotting will stop.
 
