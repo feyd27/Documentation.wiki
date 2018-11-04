@@ -174,7 +174,7 @@ Users who prefer to compile the application from its source code, can do so by d
 
 Binaries are in target/debug or target/release depending on optimization.
 
-Instructions for graphical user interface (Windows only)
+## Instructions for graphical user interface (Windows only)
 
 Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
 
@@ -206,4 +206,30 @@ Note that Engraver performs rounding of plot file size depending on the size of 
 
 ![](https://i.imgur.com/07mgEik.png)
 
+### Advanced settings
 
+The advanced settings tab includes the following options:
+
+![](https://i.imgur.com/ujSvY5U.png)
+
+* CPU: in order to enable CPU settings, check the "Thread limit" checkbox and set the desired number of CPU threads to be used for plotting. If the setting is left unchecked, the maximum available threads will be used.
+
+* Low priority: if checked, the plotting process will be executed with low priority.
+
+* RAM: this setting allows to configure the maximum of system RAM memory that will be used for plotting. To limit the RAM used for plotting, check the "Memory limit" and provide the desired amount of RAM memory to be used for plotting.
+
+* I/O: 
+a) Direct I/O usage bypasses the OS caching layer. The default setting is checked. If this option is unchecked, the plotting process will be considerably slower.
+
+b) Async I/O if checked disables asynchronous writing (single buffer mode). In asynchronous write mode, which is the default setting, the buffer is halved - half of it is used for writing, the other half for generating Shabal256 hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
+
+
+After all desired parameters have been set, the "Start Plotting" button with initiate the plot file creation. 
+
+![](https://i.imgur.com/ujSvY5U.png)
+
+The plotting can be stopped, by clicking the "Stop Plotting" button. After the confirmation, the plotting will stop.
+
+### Resume plotting
+
+Engraver supports plotting resumption. To resume the plotting of a file, users will go to the "File" menu and select the "Resume file" option, navigate to the incomplete plot file, select it and resume plotting by clicking the "Start Plotting" button.
