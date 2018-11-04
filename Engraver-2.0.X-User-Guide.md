@@ -228,7 +228,7 @@ b) Async I/O if checked disables asynchronous writing (single buffer mode). In a
 
 After all desired parameters have been set, the "Start Plotting" button with initiate the plot file creation. 
 
-![](https://i.imgur.com/ujSvY5U.png)
+![](https://i.imgur.com/Xq5ZxoQ.png)
 
 The plotting can be stopped, by clicking the "Stop Plotting" button. After the confirmation, the plotting will stop.
 
