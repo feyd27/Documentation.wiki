@@ -212,13 +212,13 @@ Note that Engraver performs rounding of plot file size depending on the size of 
 
 The advanced settings tab includes the following options:
 
-![](https://i.imgur.com/ujSvY5U.png)
+![](https://i.imgur.com/ZI3ylYp.png)
 
-* CPU: in order to enable CPU settings, check the "Thread limit" checkbox and set the desired number of CPU threads to be used for plotting. If the setting is left unchecked, the maximum available threads will be used.
+* CPU: in order to enable CPU settings, check the "Thread limit" checkbox, which will allow the setting of the desired number of CPU threads to be used for plotting. If the setting is left unchecked, the maximum available threads will be used.
 
 * Low priority: if checked, the plotting process will be executed with low priority.
 
-* RAM: this setting allows to configure the maximum of system RAM memory that will be used for plotting. To limit the RAM used for plotting, check the "Memory limit" and provide the desired amount of RAM memory to be used for plotting.
+* RAM: this setting allows to configure the maximum of system RAM memory that will be used for plotting. To limit the RAM used for plotting, check the "Memory limit" to enable the entry of the desired amount of RAM memory to be used for plotting.
 
 * I/O: 
 a) Direct I/O usage bypasses the OS caching layer. The default setting is checked. If this option is unchecked, the plotting process will be considerably slower.
