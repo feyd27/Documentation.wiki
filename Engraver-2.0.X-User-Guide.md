@@ -21,6 +21,7 @@ Distinctive features of the Engraver are:
 
 * direct and async i/o
 * SIMD support: SSE2, AVX, AVX2, AVX512F
+* Resume plotting
 * Graphical user interface
 
 This document accommodates Engraver version 2.0.X, which is released under the MIT License.
