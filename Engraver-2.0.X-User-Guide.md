@@ -19,8 +19,9 @@ Distinctive features of the Engraver are:
 
 * direct and async i/o
 * SIMD support: SSE2, AVX, AVX2, AVX512F
+* Graphical user interface
 
-This document accommodates Engraver version 2.0.0, which is released under the GNU General Public License v3.0.
+This document accommodates Engraver version 2.0.X, which is released under the MIT License.
 
 ### 2. Requirements
 Engraver can run and has been tested on 32 and 64-bit operating systems: Windows, Linux, Unix and MacOS.
@@ -29,15 +30,18 @@ Engraver can run and has been tested on 32 and 64-bit operating systems: Windows
 In order to create plot files for mining Burst, users have to have an active Burst account and designated storage space.  As it is outside the scope of this document to provide further details on necessary steps that precede the creation of plot files, users are advised to familiarize themselves with the concept of creating plot files [using the information in the Burst Wiki](https://burstwiki.org/wiki/Technical_information_to_create_plot_files).
 
 ### 4. Installation
-Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 3 compiled versions of the application:
+Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 4 compiled versions of the application:
 
-* engraver-2.0.0-x86_64-pc-windows-msvc.zip - for Windows systems
-* engraver-2.0.0-x86_64-unknown-linux-gnu.zip - for Linux systems
-* engraver-2.0.0-x86_64-apple-darwin.zip - for MacOS systems
+* engraver-2.0.0-x86_64-pc-windows-msvc.zip - for Windows systems (command-line interface)
+* engraver-2.0.0-x86_64-unknown-linux-gnu.zip - for Linux systems (command-line interface)
+* engraver-2.0.0-x86_64-apple-darwin.zip - for MacOS systems (command-line interface)
+* engraver-2.0.3dev-x86_64-pc-windows-msvc-gui - for Windows systems - graphical user interface
 
 The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
-Engraver is a command-line executable and comes with no graphical user interface.
+Engraver is a command-line executable and is available with graphical user interface on Windows systems.
+
+## Command line interface instructions
 After the downloaded archive has been unpacked or the application locally compiled, users should run the command prompt.
 On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS*** drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
 Administrative privileges are required to quickly allocate disk space on NTFS drives. Without administrator privileges, the disk space for the plot file will be initialized with zeros, a process that might take several hours.
@@ -169,3 +173,37 @@ Users who prefer to compile the application from its source code, can do so by d
 
 
 Binaries are in target/debug or target/release depending on optimization.
+
+Instructions for graphical user interface (Windows only)
+
+Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
+
+![](https://i.imgur.com/PY7YWbr.png)
+
+### Basic settings
+
+Basic settings include the minimum of setting and information that has to be provided in order to start plotting.
+
+* Numeric ID: the numeric account ID that will be used for creating the plot file,
+* Output Folder: the folder on the system where the resulting file will be stored. Use the "Browse" button to navigate to the desired location,
+* Drive Info: refers to the information of the destination drive. The drive information is populated after the user has selected the output folder,
+
+![](https://i.imgur.com/UbsrTQd.png)
+
+The drive info includes the free space on the destination drive, maximum number of nonces that can be stored onto the available space and the logical sector size.
+
+* Start Nonce: defines the start nonce number to plot. In case there are already plot files stored on the destination drive, it is recommended to use the "auto from last file" button, which will determine the correct nonce number to start plotting with in a way that will prevent overlapping of plot files
+* Size to plot:
+a) Maximum: if this option is selected, the plot file will be created to fill up the entire available space on the destination drive
+b) Value: if the users selects this option, they can input the desired plot file size in nonces, MiB, TiB or GiB. 
+Depending on the unit chosen, the Engraver will display the corresponding value in nonces or units of storage size.
+
+![](https://i.imgur.com/J51kx3h.png)
+
+![](https://i.imgur.com/H0AgUTg.png)
+
+Note that Engraver performs rounding of plot file size depending on the size of the logical sector. This is done in order to enable the fast direct i/o feature.
+
+![](https://i.imgur.com/07mgEik.png)
+
+
