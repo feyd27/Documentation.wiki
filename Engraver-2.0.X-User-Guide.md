@@ -12,7 +12,7 @@
 #### [5. Plotting options and flags](Engraver-2.0.X-User-Guide#5-plotting-options-and-flags-1)
 #### [6. Plotting](Engraver-2.0.X-User-Guide#6-plotting-1)
 #### [7. Compiling](Engraver-2.0.X-User-Guide#7-compiling-1)
-#### [Instructions for graphical user interface (Windows only)](Engraver-2.0.X-User-Guide###instructions-for-graphical-user-interface-windows-only-1)
+#### [Instructions for graphical user interface (Windows only)](Engraver-2.0.X-User-Guide#instructions-for-graphical-user-interface-windows-only-1)
 
 ### 1. Introduction
 The Engraver is the reference Burstcoin (or Burst) cross-platform plotting software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors), created to further improve and optimize Burst plot file creation.
