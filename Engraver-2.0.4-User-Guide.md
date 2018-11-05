@@ -8,11 +8,11 @@
 #### [2. Requirements](Engraver-2.0.4-User-Guide#2-requirements-1)
 #### [3. Prerequisites](Engraver-2.0.4-User-Guide#3-prerequisites-1)
 #### [4. Installation](Engraver-2.0.4-User-Guide#4-installation-1)
-#### [Command line interface instructions](Engraver-2.0.4-User-Guide#command-line-interface-instructions-1)
-#### [5. Plotting options and flags](Engraver-2.0.4-User-Guide#5-plotting-options-and-flags-1)
-#### [6. Plotting](Engraver-2.0.4-User-Guide#6-plotting-1)
-#### [7. Compiling](Engraver-2.0.4-User-Guide#7-compiling-1)
-#### [Instructions for graphical user interface (Windows only)](Engraver-2.0.4-User-Guide#instructions-for-graphical-user-interface-windows-only-1)
+#### [5. Command line interface instructions](Engraver-2.0.4-User-Guide#command-line-interface-instructions-1)
+#### [6. Plotting options and flags](Engraver-2.0.4-User-Guide#5-plotting-options-and-flags-1)
+#### [7. Plotting](Engraver-2.0.4-User-Guide#6-plotting-1)
+#### [8. Compiling](Engraver-2.0.4-User-Guide#7-compiling-1)
+#### [9. Instructions for graphical user interface (Windows only)](Engraver-2.0.4-User-Guide#instructions-for-graphical-user-interface-windows-only-1)
 
 ### 1. Introduction
 The Engraver is the reference Burstcoin (or Burst) cross-platform plotting software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors), created to further improve and optimize Burst plot file creation.
@@ -44,7 +44,7 @@ The application source code is also available for download and can be used after
 
 Engraver is a command-line executable and is available with graphical user interface on Windows systems.
 
-## Command line interface instructions
+### 5. Command line interface instructions
 After the downloaded archive has been unpacked or the application locally compiled, users should run the command prompt.
 On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS*** drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
 Administrative privileges are required to quickly allocate disk space on NTFS drives. Without administrator privileges, the disk space for the plot file will be initialized with zeros, a process that might take several hours.
@@ -57,7 +57,7 @@ The user will be shown application information and basic help, flags and options
 ![](https://i.imgur.com/BcaeSEW.png)
 
 
-### 5. Plotting options and flags
+### 6. Plotting options and flags
 
 The usage of Engraver doesn't require a separate configuration step - all options and flags are provided as a single-line command. Options and flags start with "--" if the long version is used and with "-" if the shortcut is used. 
 
@@ -128,7 +128,7 @@ Available flags are:
 
 -V, --version: displays version information.
 
-### 6. Plotting
+### 7. Plotting
 
 To start plotting, users will type "engraver" with desired flags and options in the following format:
 
@@ -158,7 +158,7 @@ Plotting without the 'quiet' flag.
 ![](https://i.imgur.com/j7Cv3Mg.png)
 The part of the screenshot marked with red shows the screen output of Engraver when the 'quiet' flag is used. The part of the screenshot marked with green shows the screen output when the 'quiet' flag is not used.
 
-### 7. Compiling
+### 8. Compiling
 
 Users who prefer to compile the application from its source code, can do so by downloading the source code from the PoCC Engraver release page. In order to compile the code, the latest stable version of Rust is required.To download and install Rust, visit the [Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it. After setting up the environment, proceed by executing the following commands in Rust:
 
@@ -177,7 +177,7 @@ Users who prefer to compile the application from its source code, can do so by d
 
 Binaries are in target/debug or target/release depending on optimization.
 
-## Instructions for graphical user interface (Windows only)
+### 9. Instructions for graphical user interface (Windows only)
 
 Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
 
