@@ -55,12 +55,12 @@ Administrative privileges are required to quickly allocate disk space on NTFS dr
 To run Engraver, once the command prompt is running, users should navigate to the folder where the executable file is located (e.g. type "cd c:\engraver", if engraver is located in c:\engraver), type "engraver" and hit "Enter".
 The user will be shown application information and basic help, flags and options:
 
-![](https://i.imgur.com/BcaeSEW.png)
+![](https://i.imgur.com/7rZ9ofd.png)
 
 
 ### 6. Plotting options and flags
 
-The usage of Engraver doesn't require a separate configuration step - all options and flags are provided as a single-line command. Options and flags start with "--" if the long version is used and with "-" if the shortcut is used. 
+The usage of Engraver doesn't require a separate configuration step - all options and flags are provided as single-line commands. Options and flags start with "--" if the long version is used or with "-" if the shortcut is used. 
 
 **Options (-shortcut, --long version)**
 
@@ -111,6 +111,10 @@ If the option is omitted, Engraver will use all available memory.
 
 -c, --cpu: maximum number of CPU threads to use for plotting (default: all) _(optional)_
 
+-g, --gpu (0:0:0): GPU(s) to be used for plotting (default: none) _(optional)_
+GPU settings are provided in the following format: `-g 0:0:0` where the first parameter represents platform ID, the second the device ID and the third represents the number of cores to use for plotting. In case the third GPU parameter is set to 0, all cores will be used. The Engraver allows for more than one GPUs to be configured for usage. To add the second GPU, provide an another `-g 0:1:0` setting with proprietary parameters.
+Using GPUs for plotting increases the memory requirements. In case the maximum memory to use parameter hasn't been set, Engraver will use all available RAM for plotting. In case the available RAM memory is insufficient, the Engraver will display a notice.
+
 **Flags**
 
 None of the flags are mandatory for creating plot files with the Engraver.
@@ -124,6 +128,12 @@ Available flags are:
 -l, --prio: if used, Engraver will run as a low priority process (useful if e.g. the miner runs while plotting).
 
 -q, --quiet: runs Engraver in non-verbose mode (without messages).
+
+-b, --bench: runs Engraver in xPU benchmark mode. No plot files are created in benchmark mode, it is used to test the performance of the configuration.
+
+-o, --opencl: displays available OpenCL platforms and devices.
+
+-z, --zcb: enables [zero copy](https://en.wikipedia.org/wiki/Zero-copy) buffers for shared memory (integrated) GPUs
 
 -h, --help: displays help information.
 
@@ -178,7 +188,7 @@ Users who prefer to compile the application from its source code, can do so by d
 
 Binaries are in target/debug or target/release depending on optimization.
 
-### 9. Instructions for graphical user interface (Windows only)
+### 9. Instructions for graphical user interface (Windows only) - TO BE UPDATED
 
 Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
 
