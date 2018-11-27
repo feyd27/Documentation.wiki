@@ -192,7 +192,7 @@ Binaries are in target/debug or target/release depending on optimization.
 
 Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
 
-![](https://i.imgur.com/Q2U8LQf.png)
+![](https://i.imgur.com/kYuO1O7.png)
 
 ### Basic settings
 
@@ -202,7 +202,7 @@ Basic settings include the minimum of setting and information that has to be pro
 * Output Folder: the folder on the system where the resulting file will be stored. Use the "Browse" button to navigate to the desired location,
 * Drive Info: refers to the information of the destination drive. The drive information is populated after the user has selected the output folder,
 
-![](https://i.imgur.com/IhC9bag.png)
+![](https://i.imgur.com/l2PeASt.png)
 
 The drive info includes the free space on the destination drive, maximum number of nonces that can be stored onto the available space and the logical sector size.
 
@@ -224,23 +224,26 @@ Note that Engraver performs rounding of plot file size depending on the size of 
 
 The advanced settings tab includes the following options:
 
-![](https://i.imgur.com/pOtgJMb.png)
+![](https://i.imgur.com/Bd6Hxca.png)
 
-* CPU: in order to enable CPU settings, check the "Thread limit" checkbox, which will allow the setting of the desired number of CPU threads to be used for plotting. If the setting is left unchecked, the maximum available threads will be used.
+The devices table shows all devices available on the system - CPUs and GPUs. To use a device, the user should check the box in front of the device name. The XPU table shows the number of cores of each detected device. The thread limit is by default set to 0 for all devices. The 0 setting implies all available cores will be used. In case the user wishes to use a smaller number of threads for any of the devices, the number of threads to be used is entered into the "Thread limit" column of the table.
 
-* Low priority: if checked, the plotting process will be executed with low priority.
-
-* RAM: this setting allows to configure the maximum of system RAM memory that will be used for plotting. To limit the RAM used for plotting, check the "Memory limit" to enable the entry of the desired amount of RAM memory to be used for plotting.
+* RAM: this setting allows to configure the maximum of system RAM memory that will be used for plotting. To limit the RAM used for plotting, check the "Memory limit" to enable the entry of the desired amount of RAM memory to be used for plotting. If the setting is left unchecked or set to 0, all available RAM will be used.
 
 * I/O: 
 a) Direct I/O usage bypasses the OS caching layer. The default setting is checked. If this option is unchecked, the plotting process will be considerably slower.
 
 b) Async I/O if checked disables asynchronous writing (single buffer mode). In asynchronous write mode, which is the default setting, the buffer is halved - half of it is used for writing, the other half for generating Shabal256 hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
 
+**Options**
+* Low priority: if checked, the plotting process will be executed with low priority.
+* Benchmark mode: if checked, allows the Engraver to run in benchmark mode i.e. without producing any plots, just to test the configuration.
+* GPU Zero Copy Buffering: if checked, enables [zero copy](https://en.wikipedia.org/wiki/Zero-copy) buffers for shared memory (integrated) GPUs.
+
 
 After all desired parameters have been set, the "Start Plotting" button with initiate the plot file creation. 
 
-![](https://i.imgur.com/T2sAXlS.png)
+![](https://i.imgur.com/bVdcoPd.png)
 
 The plotting can be stopped, by clicking the "Stop Plotting" button. After the confirmation, the plotting will stop.
 
