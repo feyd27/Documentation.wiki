@@ -44,6 +44,8 @@ Note: running Aggregator without providing any of the flags (e.g. `aggregator` w
 
 After starting the Aggregator with `-?` flag, users will be shown all available options for Aggregator.
 
+![](https://i.imgur.com/62qaX7w.png)
+
 ## Application Options
 
 Options (flags and their arguments) that will be used by the Aggregator have to be provided as a single line:
@@ -78,7 +80,7 @@ The above line instructs Aggregator to submit nonces collected at `http://127.0.
 
 ## Compiling Aggregator
 
-In order to compile Aggregator from the source code available as [a .zip archive](https://github.com/PoC-Consortium/aggregator/archive/1.0.0.zip) or as a [a .tar.gz archive](https://github.com/PoC-Consortium/aggregator/archive/1.0.0.tar.gz), it's required to have Go version 1.11 or higher. 
+In order to compile Aggregator from the source code available as [a .zip archive](https://github.com/PoC-Consortium/aggregator/archive/1.0.0.zip) or as a [a .tar.gz archive](https://github.com/PoC-Consortium/aggregator/archive/1.0.0.tar.gz), it's required to have Go version 1.11 or higher installed on the system. To install Go and configure the environment, users should refer to the [Go Programming Language](https://golang.org/) website.
 To compile the application, use:
 
 `go build`
