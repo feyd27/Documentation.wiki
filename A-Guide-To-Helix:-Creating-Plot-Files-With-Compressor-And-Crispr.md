@@ -23,6 +23,7 @@ Prior to running the Compressor, users will have to create a Burst account, the 
 
 ## Installation
 
+https://github.com/PoC-Consortium/Helix/releases
 
 
 ## Hardware requirements
