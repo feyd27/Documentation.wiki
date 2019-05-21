@@ -47,7 +47,7 @@ This setup will result in 160 TB/144 TiB Helix effective plot size with scan tim
 
 ## Configure the Compressor
 
-The Compressor is a CLI application. To run it, user have to run the command line interface as administrator.
+The Compressor is a CLI application. To run it, users have to run the command line interface as administrators.
 
 
 # Crispr
