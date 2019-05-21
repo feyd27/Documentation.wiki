@@ -42,6 +42,7 @@ Exemplary Helix hardware setup:
 * RAM:  32 GiB 
 * GPU:  Nvidia 1050Ti 
 * CPU: any 64-bit CPU, not older than 5 years 
+
 This setup will result in 160 TB/144 TiB Helix effective plot size with scan time of ~60 seconds. 
 
 ## Configure the Compressor
