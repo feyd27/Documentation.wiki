@@ -156,9 +156,9 @@ In case the user provides parameters that are not supported by available resourc
 ![Wrong configuration](https://i.imgur.com/AWssREr.png)
 
 Once a viable and valid configuration is passed on to the Compressor, the plotting process will start.
-Users will be shown an indication of how long the each stage of the process will last, as well as output file names and number.
+Users will be shown an indication of how long the each stage of the process is estimated to last, as well as output file names and number.
 
-![](https://i.imgur.com/1NDm5mH.png)
+![](https://i.imgur.com/1BMoXOV.png)
 
 
 # Crispr
