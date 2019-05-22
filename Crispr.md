@@ -32,9 +32,9 @@ This setup will result in 160 TB/144 TiB Helix effective plot size with scan tim
 
 To improve performance, an additional staging drive can be used to store the chunks produced by the Compressor, which becomes the source drive for Crispr processing.
 
-## Run the Compressor
+## Run the Crispr
 
-The Compressor is a CLI application. To run it, users have to run the command line interface as administrators.
+The Crispr is a CLI application. To run it, users have to run the command line interface as administrators.
 On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". To run the command prompt as an administrator, Windows users should right click the Command Prompt icon and select "Run as administrator".
 
 ![](https://i.imgur.com/52YUfnU.png)
