@@ -38,3 +38,5 @@ The Crispr is a CLI application. To run it, users have to run the command line i
 On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". To run the command prompt as an administrator, Windows users should right click the Command Prompt icon and select "Run as administrator".
 
 ![](https://i.imgur.com/52YUfnU.png)
+
+## Configuration
