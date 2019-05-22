@@ -1,23 +1,21 @@
-# Crispr
-
 ## Introduction
 
-The Compressor is the application that creates Helix plot file chunks. It uses an innovative technique of condensing hashes before storing them to a hard drive, which allows for the storage of twice as many hashes as is stored in a conventional plot file. 
+The Crispr is the application that merges Helix plot file chunks into Helices and Helix arrays. The Crispr is a part of the Helix software suite that uses an innovative technique of condensing hashes before storing them to a hard drive, which allows for the storage of twice as many hashes as is stored in a conventional plot file, as well as the PoC mining of such files.
 
 ## Prerequisites
 
-Prior to running the Compressor, users will have to create a Burst account, the numeric ID of which is a mandatory parameter for Compressor operation. It is also the unique identifier of the plot file and the account the mining revenue is awarded to.
+Prior to running the Crispr, users will have to create Helix chunks using the Compressor plotter.
 
 ## Installation
 
-Engraver is available for download at the dedicated Helix page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/Helix/releases). The page currently offers 2 compiled versions of the application:
+Crispr is available for download at the dedicated Helix page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/Helix/releases). The page currently offers 2 compiled versions of the application:
 
-* [compressor-0.1.0-x86_64-pc-windows-msvc.zip](https://github.com/PoC-Consortium/Helix/releases/download/1.0/compressor-0.1.0-x86_64-pc-windows-msvc.zip) for Windows systems, and
-* [compressor-0.1.0-x86_64-unknown-linux-gnu.tar.xz](compressor-0.1.0-x86_64-unknown-linux-gnu.tar.xz) for Linux systems.
+* [crispr-0.1.0-x86_64-pc-windows-msvc.zip](https://github.com/PoC-Consortium/Helix/releases/download/1.0/crispr-0.1.0-x86_64-pc-windows-msvc.zip) for Windows systems, and
+* [crispr-0.1.0-x86_64-unknown-linux-gnu.tar.xz](https://github.com/PoC-Consortium/Helix/releases/download/1.0/crispr-0.1.0-x86_64-unknown-linux-gnu.tar.xz) for Linux systems.
 
-The installation of the Compressor is straightforward: unpack the archive and place the executable in the desired folder.
+The installation of the Crispr is straightforward: unpack the archive and place the executable in the desired folder.
 
-##### Note for Windows users: some antivirus software may report a false positive finding for the Compressor and automatically disable its' operation. In such cases, it is necessary to exclude the folder where Compressor is placed from virus scanning. To see the results of virus scan for Compressor, refer to the [VirusTotal website](https://www.virustotal.com/de/url/af9eea64a235a636688cf686ddd7831f2d4f2b225a159ed10004f7fa3ee72791/analysis/1558340555/).
+##### Note for Windows users: some antivirus software may report a false positive finding for the Crispr and automatically disable its' operation. In such cases, it is necessary to exclude the folder where Compressor is placed from virus scanning. To see the results of virus scan for Compressor, refer to the [VirusTotal website](https://www.virustotal.com/de/url/3c7df8239446c20f8a02a45645c834dc41aff21c4d6b9f62140bb325ddda488b/analysis/1558340442/).
 
 
 ## Hardware requirements
