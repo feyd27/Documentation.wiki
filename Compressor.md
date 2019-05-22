@@ -53,7 +53,7 @@ None of the flags are mandatory for creating plot file chunks with the Compresso
 
 Available flags are:
 
-**-d, --ddio:** diables direct I/O if used. Direct IO usage bypasses the OS caching layer. Note that using direct I/O affects the RAM usage, in a way that enabling direct I/O (which is the default setting) will require more available RAM.
+**-d, --ddio:** disables direct I/O if used. Direct IO usage bypasses the OS caching layer. Note that using direct I/O affects the RAM usage, in a way that enabling direct I/O (which is the default setting) will require more available RAM.
 
 **-a, --daio**: disables asynchronous writing (single buffer mode). In asynchronous write mode, the buffer is halved - half of it is used for writing, the other half for generating Shabal hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
 
@@ -61,7 +61,7 @@ Available flags are:
 
 **-e, --escalate:** setting this flag will enable the Compressor to use all RAM memory available on the system.
 
-**-q, --quiet:** runs Compressor in non-verbose mode (without showing messages in the CLI).
+**-q, --quiet:** runs Compressor in non-verbose mode (without showing non-critical messages in the CLI).
 
 **-b, --bench:** runs Compressor in xPU benchmark mode. No plot files are created in benchmark mode, it is used to test the performance of the configuration.
 
