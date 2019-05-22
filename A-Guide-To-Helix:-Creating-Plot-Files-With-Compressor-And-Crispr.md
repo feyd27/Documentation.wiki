@@ -54,34 +54,6 @@ The Compressor is a CLI application. To run it, users have to run the command li
 
 
 
-### 1. Introduction
-The Engraver is the reference Burstcoin (or Burst) cross-platform plotting software, endorsed by the [PoC Consortium](https://www.burst-coin.org/contributors), created to further improve and optimize Burst plot file creation.
-
-Distinctive features of the Engraver are:
-
-* PoC2 CPU&GPU plotting
-* SIMD support: SSE2, AVX, AVX2, AVX512F
-* Direct & Async I/O
-* Resume plotting
-* Graphical user interface
-
-This document accommodates Engraver version 2.2.0, which is released under the [MIT license](https://opensource.org/licenses/MIT).
-
-### 2. Requirements
-Engraver can run and has been tested on 32 and 64-bit operating systems: Windows, Linux, Unix and MacOS.
-
-### 3. Prerequisites
-In order to create plot files for mining Burst, users have to have an active Burst account and designated storage space.  As it is outside the scope of this document to provide further details on necessary steps that precede the creation of plot files, users are advised to familiarize themselves with the concept of creating plot files [using the information in the Burst Wiki](https://burstwiki.org/wiki/Technical_information_to_create_plot_files).
-
-### 4. Installation
-Engraver is available for download at the dedicated Engraver page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/engraver/releases). The page currently offers 4 compiled versions of the application:
-
-* engraver-2.2.0-x86_64-pc-windows-msvc.zip - for Windows systems (command-line interface)
-* engraver-2.2.0-x86_64-unknown-linux-gnu.zip - for Linux systems (command-line interface)
-* engraver-2.2.0-x86_64-apple-darwin.zip - for MacOS systems (command-line interface)
-* engraver-2.2.0-x86_64-pc-windows-msvc-gui.zip - for Windows systems - graphical user interface
-
-The application source code is also available for download and can be used after it has been compiled, which is described in chapter 7 of this user guide.
 
 Engraver is a command-line executable and is available with graphical user interface on Windows systems.
 
