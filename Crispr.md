@@ -67,7 +67,7 @@ Available flags are:
 
 **-s, --source <source>:** defines the source directory where plot file chunks are looked up for merging.
 
-**-t, --path <path>:** defines the target path(s) where output Helix plot files or Helix arrays will be stored after merging has been completed. The target path is a mandatory setting.
+**-t, --path <path>:** defines the target path(s) where output Helix plot files or Helix arrays will be stored after merging has been completed. It is possible to provide multiple paths, in case of which the Helix array will be stored on multiple drives, which results in optimized scanning time. The target path is a mandatory setting.
 
 **-m, --mem <memcap>:** maximum amount of RAM memory to be used for merging. If the unit is not provided, the number will be interpreted as bytes. If the user provides the suffix, it will be interpreted as the unit: e.g. "-- mem 4GiB". if the parameter is omitted, the Cripsr will use all available RAM.
 
@@ -83,4 +83,5 @@ The Crispr will first read the contents of the source directory. In case the dir
 
 Same as with the Compressor, the estimated time that is needed to complete the merging of Helix chunks will be indicated in the CLI.
 
-![](https://i.imgur.com/kH0JJ1a.png)
+Once the Crispr completes the merge of available chunk files, it will indicate that the operation has been completed.
+Once the merging is done, the chunk files are no longer needed, as mining with the Conqueror will be performed on Helices or Helix arrays.
