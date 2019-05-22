@@ -15,7 +15,7 @@ Crispr is available for download at the dedicated Helix page of the [PoC-Consort
 
 The installation of the Crispr is straightforward: unpack the archive and place the executable in the desired folder.
 
-##### Note for Windows users: some antivirus software may report a false positive finding for the Crispr and automatically disable its' operation. In such cases, it is necessary to exclude the folder where Compressor is placed from virus scanning. To see the results of virus scan for Compressor, refer to the [VirusTotal website](https://www.virustotal.com/de/url/3c7df8239446c20f8a02a45645c834dc41aff21c4d6b9f62140bb325ddda488b/analysis/1558340442/).
+##### Note for Windows users: some antivirus software may report a false positive finding for the Crispr and automatically disable its' operation. In such cases, it is necessary to exclude the folder where Compressor is placed from virus scanning. To see the results of virus scan for Crispr, refer to the [VirusTotal website](https://www.virustotal.com/de/url/3c7df8239446c20f8a02a45645c834dc41aff21c4d6b9f62140bb325ddda488b/analysis/1558340442/).
 
 
 ## Hardware requirements
