@@ -150,6 +150,13 @@ This command will produce 8 plot file chunks, each of which will be 8 warps in s
 
 The current version of Compressor doesn't support resume, so it is strongly advised not to omit the chunk size parameter. In case the Helix plotting process breaks after e.g. 4 of expected 8 chunks have been plotted, the user can simply restart Compressor, and start plotting with the next start warp after the completed chunk with the highest start warp.
 
+Users are advised to benchmark their configurations in order to achieve optimal plotting times in relation to available hardware resources. 
+In case the user provides parameters that are not supported by available resources, the Compressor will indicate the required resources and shut down. Users can adjust the configuration until it meets the capabilities of the system.
+
+![Wrong configuration](https://i.imgur.com/AWssREr.png)
+
+
+
 
 # Crispr
 
