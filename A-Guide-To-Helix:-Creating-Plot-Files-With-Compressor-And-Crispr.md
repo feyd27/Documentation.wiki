@@ -11,11 +11,24 @@ The four applications that make up the suite are:
 
 **Enigma** - a server that decodes Conqueror findings and delivers the deadline to the pool or returns it to the miner for further processing, depending on the purchased licence.
 
+# The Helix Process
+
+The process of creation Helix plot files consists of two stages: creating plot file chunks and merging the chunks into Helix files or arrays.
+
+![](https://i.imgur.com/rwx1NPm.png)
+
+A **chunk** is a small plot file, the size of which is given in **warps**. 
+One warp contains 8192 nonces of Shabal hashes, which take up 1 GiB space on hard disk. Each chunk created with the Compressor will be of N warp size.
+Once the Compressor creates all configured chunks, Crispr is used to combine the chunks into Helix plot files or Helix arrays, which can be mined using the Conqueror and Enigma. 
+
+##### Note that even chunks can be mined, but the process of scanning and reading chunks before they're merged into Helices is extremely slow and inefficient.
+
 # Compressor
 
 ## Introduction
 
 The Compressor is the application that creates Helix plot file chunks. It uses an innovative technique of condensing hashes before storing them to a hard drive, which allows for the storage of twice as many hashes as is stored in a conventional plot file. 
+
 
 ## Prerequisites
 
@@ -45,10 +58,26 @@ Exemplary Helix hardware setup:
 
 This setup will result in 160 TB/144 TiB Helix effective plot size with scan time of ~60 seconds. 
 
-## Configure the Compressor
+To improve performance, an additional staging drive can be used to store the chunks produced by the Compressor, which becomes the source drive for Crispr processing.
+
+## Run the Compressor
 
 The Compressor is a CLI application. To run it, users have to run the command line interface as administrators.
+On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". To run the command prompt as an administrator, Windows users should right click the Command Prompt icon and select "Run as administrator".
 
+![](https://i.imgur.com/52YUfnU.png)
+
+## Configuration
+
+To run the Compressor in the CLI, users should navigate to the location where the executable file is stored and run the applicationby typing `compressor`.
+
+![Compressor main window](https://i.imgur.com/dYq43RE.png)
+
+Once the Compressor is running, a list of flags and options will be displayed to the user, which are used to configure the creation of chunks.
+
+### Flags
+
+### Options
 
 # Crispr
 
