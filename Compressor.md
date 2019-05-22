@@ -1,5 +1,3 @@
-# Compressor
-
 ## Introduction
 
 The Compressor is the application that creates Helix plot file chunks. It uses an innovative technique of condensing hashes before storing them to a hard drive, which allows for the storage of twice as many hashes as is stored in a conventional plot file. 
