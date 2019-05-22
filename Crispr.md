@@ -84,4 +84,7 @@ The Crispr will first read the contents of the source directory. In case the dir
 Same as with the Compressor, the estimated time that is needed to complete the merging of Helix chunks will be indicated in the CLI.
 
 Once the Crispr completes the merge of available chunk files, it will indicate that the operation has been completed.
+
+![](https://i.imgur.com/QFRzub7.png)
+
 Once the merging is done, the chunk files are no longer needed, as mining with the Conqueror will be performed on Helices or Helix arrays.
