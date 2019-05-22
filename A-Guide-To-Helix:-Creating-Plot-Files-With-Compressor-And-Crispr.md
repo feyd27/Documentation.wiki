@@ -25,6 +25,9 @@ Once the Compressor creates all configured chunks, Crispr is used to combine the
 
 # Contents
 
+[Compressor](https://github.com/feyd27/Documentation/wiki/Compressor)
+
+[Crispr](https://github.com/feyd27/Documentation/wiki/Crispr)
 
 # Helix FAQ
 
