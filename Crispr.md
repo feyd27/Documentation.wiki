@@ -40,3 +40,25 @@ On Windows systems, the command prompt is run by clicking the Windows button in 
 ![](https://i.imgur.com/52YUfnU.png)
 
 ## Configuration
+
+To run the Crispr in the CLI, users should navigate to the location where the executable file is stored and run the application by typing `crispr`.
+
+![](https://i.imgur.com/FMV70Fj.png)
+
+Once the Crispr is running, a list of flags and options will be displayed to the user, which are used to configure the creation of Helix plot files and arrays from previously plotted chunks.
+
+### Flags
+
+None of the flags are mandatory for merging plot file chunks with the Crispr.
+
+Available flags are:
+
+**-d, --ddio:** disables direct I/O if used. Direct IO usage bypasses the OS caching layer. Note that using direct I/O affects the RAM usage, in a way that enabling direct I/O (which is the default setting) will require more available RAM.
+
+**-b, --buffers:** if set, it will allow for the override of default buffers to be used. The default value is 2.
+
+**-q, --quiet:** runs Crispr in non-verbose mode (without showing non-critical messages in the CLI).
+
+**-h, --help:** displays help information.
+
+**-V, --version:** displays version information.
