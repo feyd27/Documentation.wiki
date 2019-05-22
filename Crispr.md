@@ -62,3 +62,25 @@ Available flags are:
 **-h, --help:** displays help information.
 
 **-V, --version:** displays version information.
+
+### Options
+
+**-s, --source <source>:** defines the source directory where plot file chunks are looked up for merging.
+
+**-t, --path <path>:** defines the target path(s) where output Helix plot files or Helix arrays will be stored after merging has been completed. The target path is a mandatory setting.
+
+**-m, --mem <memcap>:** maximum amount of RAM memory to be used for merging. If the unit is not provided, the number will be interpreted as bytes. If the user provides the suffix, it will be interpreted as the unit: e.g. "-- mem 4GiB". if the parameter is omitted, the Cripsr will use all available RAM.
+
+Supported suffixes are: B, KiB, MiB, GiB, TiB, PiB, EiB, KB, MB, GB, TB, PB, EB
+
+Once the mandatory target path and desired flags and options have been provided, the Crispr is run by passing the `crispr` command through the CLI followed by flags and options.
+
+An exemplary Crispr command `crispr --ddio --path C:\helix` will run Crispr with disabled direct I/O, will look up Helix chunks in the working directory from which the Crispr has been called from and store the resulting Helix into the 'helix' directory on C: drive.
+
+The Crispr will first read the contents of the source directory. In case the directory contains files of type(s) other than .pocc (Helix chunks), it will be indicated in the CLI, but will not stop the operation of Crispr.
+
+![](https://i.imgur.com/kH0JJ1a.png)
+
+Same as with the Compressor, the estimated time that is needed to complete the merging of Helix chunks will be indicated in the CLI.
+
+![](https://i.imgur.com/kH0JJ1a.png)
