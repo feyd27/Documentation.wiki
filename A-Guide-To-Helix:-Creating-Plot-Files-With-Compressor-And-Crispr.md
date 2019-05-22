@@ -69,47 +69,45 @@ On Windows systems, the command prompt is run by clicking the Windows button in 
 
 ## Configuration
 
-To run the Compressor in the CLI, users should navigate to the location where the executable file is stored and run the applicationby typing `compressor`.
+To run the Compressor in the CLI, users should navigate to the location where the executable file is stored and run the application by typing `compressor`.
 
 ![Compressor main window](https://i.imgur.com/dYq43RE.png)
 
-Once the Compressor is running, a list of flags and options will be displayed to the user, which are used to configure the creation of chunks.
+Once the Compressor is running, a list of flags and options will be displayed to the user, which are used to configure the creation of Helix chunks.
 
 ### Flags
 
+None of the flags are mandatory for creating plot file chunks with the Compressor.
+
+Available flags are:
+
+**-d, --ddio:** diables direct I/O if used. Direct IO usage bypasses the OS caching layer. Note that using direct I/O affects the RAM usage, in a way that enabling direct I/O (which is the default setting) will require more available RAM.
+
+**-a, --daio**: disables asynchronous writing (single buffer mode). In asynchronous write mode, the buffer is halved - half of it is used for writing, the other half for generating Shabal hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
+
+**-l, --prio: **if used, Compressor will run as a low priority process (useful if an another application is running at the same time as Compressor).
+
+**-e, --escalate:** setting this flag will enable the Compressor to use all RAM memory available on the system.
+
+**-q, --quiet:** runs Compressor in non-verbose mode (without showing messages in the CLI).
+
+**-b, --bench:** runs Compressor in xPU benchmark mode. No plot files are created in benchmark mode, it is used to test the performance of the configuration.
+
+**-o, --opencl:** displays available OpenCL platforms and devices.
+
+**-z, --zcb:** enables [zero copy](https://en.wikipedia.org/wiki/Zero-copy) buffers for shared memory (integrated) GPUs
+
+**-h, --help:** displays help information.
+
+**-V, --version:** displays version information.
+
 ### Options
 
-# Crispr
+**-i, --id <numeric_ID>:** Numeric account ID that will be used to create the plot file _(mandatory)_
 
+**-s, --sw <start_warp>:** Starting warp i.e. the lowest warp number that will be used to create the plot file _(mandatory)_
 
-
-
-Engraver is a command-line executable and is available with graphical user interface on Windows systems.
-
-### 5. Command line interface instructions
-After the downloaded archive has been unpacked or the application locally compiled, users should run the command prompt.
-On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". When plotting ***NTFS*** drives, it is recommended to start the command prompt as administrator by right-clicking and selecting "Run as administrator" instead of just clicking the icon. 
-Administrative privileges are required to quickly allocate disk space on NTFS drives. Without administrator privileges, the disk space for the plot file will be initialized with zeros, a process that might take several hours.
-
-![](https://i.imgur.com/52YUfnU.png)
-
-To run Engraver, once the command prompt is running, users should navigate to the folder where the executable file is located (e.g. type "cd c:\engraver", if engraver is located in c:\engraver), type "engraver" and hit "Enter".
-The user will be shown application information and basic help, flags and options:
-
-![](https://i.imgur.com/7rZ9ofd.png)
-
-
-### 6. Plotting options and flags
-
-The usage of Engraver doesn't require a separate configuration step - all options and flags are provided as single-line commands. Options and flags start with "--" if the long version is used or with "-" if the shortcut is used. 
-
-**Options (-shortcut, --long version)**
-
--i, --id: Numeric account ID that will be used to create the plot file _(mandatory)_
-
--s, --sn: Starting nonce i.e. the lowest nonce number that will be used to create the plot file _(mandatory)_
-
-In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started, the starting nonce and the number of nonces to be plotted. The plot file name will show this information as well, format is: `numeric account ID_starting nonce_number of nonces`.
+In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started and the starting warp. The plot file name will show this information as well, format is: `numeric account ID_starting warps_number of warps`.
 
 Users should be aware that overlapping plots reduce the effective size of the plot, so they should provide these parameters with care. 
 
@@ -156,29 +154,20 @@ If the option is omitted, Engraver will use all available memory.
 GPU settings are provided in the following format: `-g 0:0:0` where the first parameter represents platform ID, the second the device ID and the third represents the number of cores to use for plotting. In case the third GPU parameter is set to 0, all cores will be used. The Engraver allows for more than one GPUs to be configured for usage. To add the second GPU, provide an another `-g 0:1:0` setting with proprietary parameters.
 Using GPUs for plotting increases the memory requirements. In case the maximum memory to use parameter hasn't been set, Engraver will use all available RAM for plotting. In case the available RAM memory is insufficient, the Engraver will display a notice.
 
+# Crispr
+
+
+
+
+The usage of Engraver doesn't require a separate configuration step - all options and flags are provided as single-line commands. Options and flags start with "--" if the long version is used or with "-" if the shortcut is used. 
+
+**Options (-shortcut, --long version)**
+
+
+
 **Flags**
 
-None of the flags are mandatory for creating plot files with the Engraver.
 
-Available flags are:
-
--d, --ddio: diables direct I/O if used. Direct IO usage bypasses the OS caching layer.
-
--a, --daio: disables asynchronous writing (single buffer mode). In asynchronous write mode, the buffer is halved - half of it is used for writing, the other half for generating Shabal256 hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
-
--l, --prio: if used, Engraver will run as a low priority process (useful if e.g. the miner runs while plotting).
-
--q, --quiet: runs Engraver in non-verbose mode (without messages).
-
--b, --bench: runs Engraver in xPU benchmark mode. No plot files are created in benchmark mode, it is used to test the performance of the configuration.
-
--o, --opencl: displays available OpenCL platforms and devices.
-
--z, --zcb: enables [zero copy](https://en.wikipedia.org/wiki/Zero-copy) buffers for shared memory (integrated) GPUs
-
--h, --help: displays help information.
-
--V, --version: displays version information.
 
 ### 7. Plotting
 
