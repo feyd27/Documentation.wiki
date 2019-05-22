@@ -140,131 +140,19 @@ Using GPUs for plotting increases the memory requirements. In case the maximum m
 
 ## Plotting
 
-Once all parameters are considered, to start plotting, the user will type the command `compressor` followed by all required parameters (numeric account ID and start warp) and desired number of optional parameters
+Once all parameters are considered, to start plotting, the user will type the command `compressor` followed by all required parameters (numeric account ID and start warp) and desired number of optional parameters into the CLI and press "Enter" to execute the command.
+
+An exemplary Compressor command line may be:
+
+`compressor --id 15658436266575756999 --sw 0 --64 --chunk 8 --path E:\ --gpu 0:0:24 --ddio --prio --quiet`.
+
+This command will produce 8 plot file chunks, each of which will be 8 warps in size, stored to drive E, starting from warp 0 for account with numeric ID 15658436266575756999. The device used for plotting the configured chunks is GPU with id 0, 24 cores will be used for plotting, the direct I/O will be disabled while Compressor will run as a low priority application in a non-verbose mode.
+
+The current version of Compressor doesn't support resume, so it is strongly advised not to omit the chunk size parameter. In case the Helix plotting process breaks after e.g. 4 of expected 8 chunks have been plotted, the user can simply restart Compressor, and start plotting with the next start warp after the completed chunk with the highest start warp.
+
 
 # Crispr
 
 
 
 
-The usage of Engraver doesn't require a separate configuration step - all options and flags are provided as single-line commands. Options and flags start with "--" if the long version is used or with "-" if the shortcut is used. 
-
-**Options (-shortcut, --long version)**
-
-
-
-**Flags**
-
-
-
-### 7. Plotting
-
-To start plotting, users will type "engraver" with desired flags and options in the following format:
-
-**engraver [FLAGS] [OPTIONS] --id <numeric account id> --sn <starting nonce number> --n <nonces>**
-
-Example:  `engraver --quiet --path C:\plot --cpu 4 --id 15658436266575756999 --sn 0 --n 666` will:
-
-- start the Engraver in non-verbose  mode (flag --quiet)
-
-- store the resulting plot file into folder 'plot' on C drive
-
-- use 4 CPU threads for plotting
-
-- use numeric account ID 15658436266575756999 for plotting
-
-- starting nonce will be 0
-
-- number of nonces will be 666
-
-The result plot file: 15658436266575756999_0_666
-
-After typing in the command as shown above, the plotter will start plotting. Depending on options and flags, the view will be different:
-
-![](https://i.imgur.com/Bhi5Rnt.png)
-Plotting without the 'quiet' flag.
-
-![](https://i.imgur.com/j7Cv3Mg.png)
-The part of the screenshot marked with red shows the screen output of Engraver when the 'quiet' flag is used. The part of the screenshot marked with green shows the screen output when the 'quiet' flag is not used.
-
-### 8. Compiling
-
-Users who prefer to compile the application from its source code, can do so by downloading the source code from the PoCC Engraver release page. In order to compile the code, the latest stable version of Rust is required.To download and install Rust, visit the [Rust Programming Language page](https://www.rust-lang.org/en-US/) and follow instructions provided on it. After setting up the environment, proceed by executing the following commands in Rust:
-
-`# build debug and run directly`
-`cargo run`
-
-`# build debug (unoptimized)`
-`cargo build`
-
-`# build release (optimized)`
-`cargo build --release`
-
-`# test`
-`cargo test`
-
-
-Binaries are in target/debug or target/release depending on optimization.
-
-### 9. Instructions for graphical user interface (Windows only) - TO BE UPDATED
-
-Once the appropriate version of the Engraver is downloaded and the archive unpacked, the destination folder will contain two files: the Engraver executable and the Engraver graphical user interface (EngraverGui). The graphical user interface is started by double-clicking the EngraverGui executable.
-
-![](https://i.imgur.com/kYuO1O7.png)
-
-### Basic settings
-
-Basic settings include the minimum of setting and information that has to be provided in order to start plotting.
-
-* Numeric ID: the numeric account ID that will be used for creating the plot file,
-* Output Folder: the folder on the system where the resulting file will be stored. Use the "Browse" button to navigate to the desired location,
-* Drive Info: refers to the information of the destination drive. The drive information is populated after the user has selected the output folder,
-
-![](https://i.imgur.com/l2PeASt.png)
-
-The drive info includes the free space on the destination drive, maximum number of nonces that can be stored onto the available space and the logical sector size.
-
-* Start Nonce: defines the start nonce number to plot. In case there are already plot files stored on the destination drive, it is recommended to use the "auto from last file" button, which will determine the correct nonce number to start plotting with in a way that will prevent overlapping of plot files
-* Size to plot:
-a) Maximum: if this option is selected, the plot file will be created to fill up the entire available space on the destination drive
-b) Value: if the users selects this option, they can input the desired plot file size in nonces, MiB, TiB or GiB. 
-Depending on the unit chosen, the Engraver will display the corresponding value in nonces or units of storage size.
-
-![](https://i.imgur.com/J51kx3h.png)
-
-![](https://i.imgur.com/H0AgUTg.png)
-
-Note that Engraver performs rounding of plot file size depending on the size of the logical sector. This is done in order to enable the fast direct i/o feature.
-
-![](https://i.imgur.com/07mgEik.png)
-
-### Advanced settings
-
-The advanced settings tab includes the following options:
-
-![](https://i.imgur.com/Bd6Hxca.png)
-
-The devices table shows all devices available on the system - CPUs and GPUs. To use a device, the user should check the box in front of the device name. The XPU table shows the number of cores of each detected device. The thread limit is by default set to 0 for all devices. The 0 setting implies all available cores will be used. In case the user wishes to use a smaller number of threads for any of the devices, the number of threads to be used is entered into the "Thread limit" column of the table.
-
-* RAM: this setting allows to configure the maximum of system RAM memory that will be used for plotting. To limit the RAM used for plotting, check the "Memory limit" to enable the entry of the desired amount of RAM memory to be used for plotting. If the setting is left unchecked or set to 0, all available RAM will be used.
-
-* I/O: 
-a) Direct I/O usage bypasses the OS caching layer. The default setting is checked. If this option is unchecked, the plotting process will be considerably slower.
-
-b) Async I/O if checked disables asynchronous writing (single buffer mode). In asynchronous write mode, which is the default setting, the buffer is halved - half of it is used for writing, the other half for generating Shabal256 hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
-
-**Options**
-* Low priority: if checked, the plotting process will be executed with low priority.
-* Benchmark mode: if checked, allows the Engraver to run in benchmark mode i.e. without producing any plots, just to test the configuration.
-* GPU Zero Copy Buffering: if checked, enables [zero copy](https://en.wikipedia.org/wiki/Zero-copy) buffers for shared memory (integrated) GPUs.
-
-
-After all desired parameters have been set, the "Start Plotting" button with initiate the plot file creation. 
-
-![](https://i.imgur.com/bVdcoPd.png)
-
-The plotting can be stopped, by clicking the "Stop Plotting" button. After the confirmation, the plotting will stop.
-
-### Resume plotting
-
-Engraver supports plotting resumption. To resume the plotting of a file, users will go to the "File" menu and select the "Resume file" option, navigate to the incomplete plot file, select it and resume plotting by clicking the "Start Plotting" button.
