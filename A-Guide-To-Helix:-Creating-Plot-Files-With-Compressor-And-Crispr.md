@@ -85,7 +85,7 @@ Available flags are:
 
 **-a, --daio**: disables asynchronous writing (single buffer mode). In asynchronous write mode, the buffer is halved - half of it is used for writing, the other half for generating Shabal hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
 
-**-l, --prio: **if used, Compressor will run as a low priority process (useful if an another application is running at the same time as Compressor).
+**-l, --prio:** if used, Compressor will run as a low priority process (useful if an another application is running at the same time as Compressor).
 
 **-e, --escalate:** setting this flag will enable the Compressor to use all RAM memory available on the system.
 
@@ -103,56 +103,44 @@ Available flags are:
 
 ### Options
 
-**-i, --id <numeric_ID>:** Numeric account ID that will be used to create the plot file _(mandatory)_
+**-i, --id <numeric_ID>:** numeric account ID that will be used to create the plot file _(mandatory)_
 
-**-s, --sw <start_warp>:** Starting warp i.e. the lowest warp number that will be used to create the plot file _(mandatory)_
+**-s, --sw <start_warp>:** starting warp i.e. the lowest warp number that will be used to create the plot file chunk _(mandatory)_
 
-In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started and the starting warp. The plot file name will show this information as well, format is: `numeric account ID_starting warps_number of warps`.
+In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started and the starting warp. The plot file name will show this information as well, format is: `numeric account ID_starting warps_number of warps_shard_total shards`.
 
-Users should be aware that overlapping plots reduce the effective size of the plot, so they should provide these parameters with care. 
+Users should be aware that overlapping plots reduce the effective size of the plot, so they should provide plotting parameters with care. 
 
-A strategy to work out start nonce numbers and number of nonces for plotting could be:
+-w, --warps <warps>: the number of warps to be plotted. 
 
-For the first plot file(0): 
-- start nonce(0) = 0 
-- number of nonces(0) = disk space to be used for plot file(0) in MiB times 4
+If this option is omitted, Compressor will plot as many warps as can fit onto the free space of the hard drive.
 
-For the next plot file (i)
-- start nonce(i) = start nonce(i-1) + number of nonces(i-1)
-- number of nonces(i) = disk space to be used for file(i) in 4 x MiB times 4
+-x, --chunk <chunk> defines the size of the chunk in warps. 
 
-Example: to create the first two 10Gib plot files:
-The first file:
-- start nonce(0) = 0 
-- number of nonces(0) = 40960 (10GiB = 10240 MiB = 40960 nonces)
+If this option is omitted, one chunk of maximum size will be created.
 
-Resulting file name: numeric ID_0_40960
+-p, --path <path>: defines the path to the destination folder where the plot file will be stored. Multi-path plotting is supported by adding more than one destination paths, by means of repeating the `--path` parameter for each desired path.
 
-The second file:
-- start nonce(1) = 0 + 40960 = 40960
-- number of nonces(1) = 40960 (10GiB = 10240 MiB = 40960 nonces)
+If the path is omitted, the plot file will be created in the working directory from where Compressor has been called.
 
-Resulting file name : numeric ID_40960_40960
-
--n, --n: the number of nonces to be plotted _(mandatory)_
-
-If this option is set to zero, the plot file will have as many nonces as can fit onto the drive.
-
--p, --path: defines the path to the destination folder where the plot file will be stored _(optional)_
-
-If the path is omitted, the plot file will be created in the working directory from where Engraver has been called.
-
--m, --mem: maximum amount of RAM memory to be use for plotting. If the unit is not provided, the number will be interpreted as bytes. If the user provides the suffix, it will be interpreted as the unit: e.g. "-- mem 4GiB"
+-m, --mem <memory>: maximum amount of RAM memory to be used for plotting. If the unit is not provided, the number will be interpreted as bytes. If the user provides the suffix, it will be interpreted as the unit: e.g. "-- mem 4GiB"
 
 Supported suffixes are: B, KiB, MiB, GiB, TiB, PiB, EiB, KB, MB, GB, TB, PB, EB
 
-If the option is omitted, Engraver will use all available memory.
+If the option is omitted, Compressor will use all available memory.
 
--c, --cpu: maximum number of CPU threads to use for plotting (default: all) _(optional)_
+-c, --cpu <threads>: maximum number of CPU threads to use for plotting (default: all)
 
--g, --gpu (0:0:0): GPU(s) to be used for plotting (default: none) _(optional)_
-GPU settings are provided in the following format: `-g 0:0:0` where the first parameter represents platform ID, the second the device ID and the third represents the number of cores to use for plotting. In case the third GPU parameter is set to 0, all cores will be used. The Engraver allows for more than one GPUs to be configured for usage. To add the second GPU, provide an another `-g 0:1:0` setting with proprietary parameters.
-Using GPUs for plotting increases the memory requirements. In case the maximum memory to use parameter hasn't been set, Engraver will use all available RAM for plotting. In case the available RAM memory is insufficient, the Engraver will display a notice.
+-g, --gpu <platform_id:device_id:cores> : GPU(s) to be used for plotting (default: none) 
+
+-t, --tune <wks-override>: overrides the gpu workgroup size setting
+
+GPU settings are provided in the following format: `-g 0:0:0` where the first parameter represents platform ID, the second the device ID and the third represents the number of cores to use for plotting. In case the third GPU parameter is set to 0, all cores will be used. The Compressor allows for more than one GPUs to be configured for usage. To add the second GPU, provide an another `-g 0:1:0` setting with proprietary parameters.
+Using GPUs for plotting increases the memory requirements. In case the maximum memory to use parameter hasn't been set, Compressor will use all available RAM for plotting. In case the available RAM memory is insufficient, the Compressor will display a notice.
+
+## Plotting
+
+Once all parameters are considered, to start plotting, the user will type the command `compressor` followed by all required parameters (numeric account ID and start warp) and desired number of optional parameters
 
 # Crispr
 
