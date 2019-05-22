@@ -29,7 +29,6 @@ Once the Compressor creates all configured chunks, Crispr is used to combine the
 
 The Compressor is the application that creates Helix plot file chunks. It uses an innovative technique of condensing hashes before storing them to a hard drive, which allows for the storage of twice as many hashes as is stored in a conventional plot file. 
 
-
 ## Prerequisites
 
 Prior to running the Compressor, users will have to create a Burst account, the numeric ID of which is a mandatory parameter for Compressor operation. It is also the unique identifier of the plot file and the account the mining revenue is awarded to.
