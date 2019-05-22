@@ -15,7 +15,7 @@ The four applications that make up the suite are:
 
 The process of creation Helix plot files consists of two stages: creating plot file chunks and merging the chunks into Helix files or arrays.
 
-![](https://i.imgur.com/rwx1NPm.png)
+![](https://i.imgur.com/5WLMOrx.png)
 
 A **chunk** is a small plot file, the size of which is given in **warps**. 
 One warp contains 8192 nonces of Shabal hashes, which take up 1 GiB space on hard disk. Each chunk created with the Compressor will be of N warp size.
