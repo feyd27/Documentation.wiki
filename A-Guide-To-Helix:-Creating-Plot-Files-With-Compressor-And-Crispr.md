@@ -23,6 +23,9 @@ Once the Compressor creates all configured chunks, Crispr is used to combine the
 
 ##### Note that even chunks can be mined, but the process of scanning and reading chunks before they're merged into Helices is extremely slow and inefficient.
 
+# Contents
+
+
 # Helix FAQ
 
 #### Why can't e.g. 7z compress plot files, but Helix can?
