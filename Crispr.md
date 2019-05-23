@@ -4,7 +4,7 @@ The Crispr is the application that merges Helix plot file chunks into Helices an
 
 ## Prerequisites
 
-Prior to running the Crispr, users will have to create Helix chunks using the [Compressor] plotter.
+Prior to running the Crispr, users will have to create Helix chunks using the [Compressor](Compressor) plotter.
 
 ## Installation
 
