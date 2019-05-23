@@ -89,9 +89,11 @@ Once the Crispr completes the merge of available chunk files, it will indicate t
 
 Once the merging is done, the chunk files are no longer needed, as mining with the Conqueror will be performed on Helices or Helix arrays.
 
-An example of an Helix array, after processing chunks with Crispr is shown below:
+An example of an Helix array, after processing chunks with Crispr is shown below.
+Note that Helix files that share the same ID (e.g. 3) are shards of a Helix distributed over 7 hard drives. This type of optimized file distribution makes a Helix array. 
 
 **HDD 0: total 9663679200 Byte**
+
 
 | File ID | Shard Size | Date/Time | File Name |
 | --- | --- | --- | --- |
@@ -105,6 +107,7 @@ An example of an Helix array, after processing chunks with Crispr is shown below
 
 **HDD 1: total 9663679204 Byte**
 
+
 | File ID | Shard Size | Date/Time | File Name |
 | --- | --- | --- | --- |
 | 1 | 1236648591360 | Feb 27 07:23 | 17274946210831421354_0_9216_1_8.pocc |
@@ -116,6 +119,7 @@ An example of an Helix array, after processing chunks with Crispr is shown below
 | 7 | 1239064510464 | Feb 28 11:05 | 17274946210831421354_9216_9216_0_8.pocc |
 
 **HDD 2: total 9663679204 Byte**
+
 
 | File ID | Shard Size | Date/Time | File Name |
 | --- | --- | --- | --- |
@@ -129,6 +133,7 @@ An example of an Helix array, after processing chunks with Crispr is shown below
 
 **HDD 3: total 9663679204 Byte**
 
+
 | File ID | Shard Size | Date/Time | File Name |
 | --- | --- | --- | --- |
 | 1 | 1236648591360 | Feb 27 07:27 | 17274946210831421354_0_9216_3_8.pocc |
@@ -141,6 +146,7 @@ An example of an Helix array, after processing chunks with Crispr is shown below
 
 **HDD 4: total 9663679204 Byte**
 
+
 | File ID | Shard Size | Date/Time | File Name |
 | --- | --- | --- | --- |
 | 1 | 1236648591360 | Feb 27 07:29 | 17274946210831421354_0_9216_4_8.pocc |
@@ -151,32 +157,41 @@ An example of an Helix array, after processing chunks with Crispr is shown below
 | 6 | 2473297182720 | Mar 11 01:55 | 17274946210831421354_55296_18432_6_8.pocc |
 | 7 | 1236648591360 | Feb 28 11:12 | 17274946210831421354_9216_9216_3_8.pocc |
 
-5:
-total 9663679204
-1236648591360 Feb 27 07:31 17274946210831421354_0_9216_5_8.pocc
-1236648591360 Mar  5 03:01 17274946210831421354_18432_9216_3_8.pocc
-1236648591360 Mar  6 12:00 17274946210831421354_27648_9216_2_8.pocc
-1236648591360 Mar  8 09:58 17274946210831421354_36864_9216_1_8.pocc
-1239064510464 Mar  9 06:25 17274946210831421354_46080_9216_0_8.pocc
-2473297182720 Mar 11 01:56 17274946210831421354_55296_18432_7_8.pocc
-1236648591360 Feb 28 11:15 17274946210831421354_9216_9216_4_8.pocc
+**HDD 5: total 9663679204**
 
-6:
-total 9666038500
-1236648591360 Feb 27 07:33 17274946210831421354_0_9216_6_8.pocc
-1236648591360 Mar  5 03:03 17274946210831421354_18432_9216_4_8.pocc
-1236648591360 Mar  6 12:02 17274946210831421354_27648_9216_3_8.pocc
-1236648591360 Mar  8 10:00 17274946210831421354_36864_9216_2_8.pocc
-1236648591360 Mar  9 06:27 17274946210831421354_46080_9216_1_8.pocc
-2478129020928 Mar 11 01:40 17274946210831421354_55296_18432_0_8.pocc
-1236648591360 Feb 28 11:16 17274946210831421354_9216_9216_5_8.pocc
 
-7:
-total 9661319896
-1236648591360 Feb 27 07:35 17274946210831421354_0_9216_7_8.pocc
-1236648591360 Mar  5 03:05 17274946210831421354_18432_9216_5_8.pocc
-1236648591360 Mar  6 12:04 17274946210831421354_27648_9216_4_8.pocc
-1236648591360 Mar  8 10:02 17274946210831421354_36864_9216_3_8.pocc
-1236648591360 Mar  9 06:30 17274946210831421354_46080_9216_2_8.pocc
-2473297182720 Mar 11 01:42 17274946210831421354_55296_18432_1_8.pocc
-1236648591360 Feb 28 11:19 17274946210831421354_9216_9216_6_8.pocc
+| File ID | Shard Size | Date/Time | File Name |
+| --- | --- | --- | --- |
+| 1 | 1236648591360 | Feb 27 07:31 | 17274946210831421354_0_9216_5_8.pocc |
+| 2 | 1236648591360 | Mar  5 03:01 | 17274946210831421354_18432_9216_3_8.pocc |
+| 3 | 1236648591360 | Mar  6 12:00 | 17274946210831421354_27648_9216_2_8.pocc |
+| 4 | 1236648591360 | Mar  8 09:58 | 17274946210831421354_36864_9216_1_8.pocc |
+| 5 | 1239064510464 | Mar  9 06:25 | 17274946210831421354_46080_9216_0_8.pocc |
+| 6 | 2473297182720 | Mar 11 01:56 | 17274946210831421354_55296_18432_7_8.pocc |
+| 7 | 1236648591360 | Feb 28 11:15 | 17274946210831421354_9216_9216_4_8.pocc |
+
+**HDD 6: total 9666038500**
+
+
+| File ID | Shard Size | Date/Time | File Name |
+| --- | --- | --- | --- |
+| 1 | 1236648591360 | Feb 27 07:33 | 17274946210831421354_0_9216_6_8.pocc |
+| 2 | 1236648591360 | Mar  5 03:03 | 17274946210831421354_18432_9216_4_8.pocc |
+| 3 | 1236648591360 | Mar  6 12:02 | 17274946210831421354_27648_9216_3_8.pocc |
+| 4 | 1236648591360 | Mar  8 10:00 | 17274946210831421354_36864_9216_2_8.pocc |
+| 5 | 1236648591360 | Mar  9 06:27 | 17274946210831421354_46080_9216_1_8.pocc |
+| 6 | 2478129020928 | Mar 11 01:40 | 17274946210831421354_55296_18432_0_8.pocc |
+| 7 | 1236648591360 | Feb 28 11:16 | 17274946210831421354_9216_9216_5_8.pocc |
+
+**HDD 7: total 9661319896 Byte**
+
+
+| File ID | Shard Size | Date/Time | File Name |
+| --- | --- | --- | --- |
+| 1 | 1236648591360 | Feb 27 07:35 | 17274946210831421354_0_9216_7_8.pocc |
+| 2 | 1236648591360 | Mar  5 03:05 | 17274946210831421354_18432_9216_5_8.pocc |
+| 3 | 1236648591360 | Mar  6 12:04 | 17274946210831421354_27648_9216_4_8.pocc |
+| 4 | 1236648591360 | Mar  8 10:02 | 17274946210831421354_36864_9216_3_8.pocc |
+| 5 | 1236648591360 | Mar  9 06:30 | 17274946210831421354_46080_9216_2_8.pocc |
+| 6 | 2473297182720 | Mar 11 01:42 | 17274946210831421354_55296_18432_1_8.pocc |
+| 7 | 1236648591360 | Feb 28 11:19 | 17274946210831421354_9216_9216_6_8.pocc |
