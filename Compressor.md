@@ -4,7 +4,7 @@ The Compressor is the application that creates Helix plot file chunks. It uses a
 
 ## Prerequisites
 
-Prior to running the Compressor, users will have to create a Burst account, the numeric ID of which is a mandatory parameter for Compressor operation. It is also the unique identifier of the plot file and the account the mining revenue is awarded to.
+Prior to running the Compressor, users will have to create a Burst account, the numeric ID of which is a mandatory parameter for Compressor operation. It is also the unique identifier used for Helix licensing and the account the mining revenue is awarded to.
 
 ## Installation
 
@@ -30,7 +30,7 @@ Exemplary Helix hardware setup:
 
 This setup will result in 160 TB/144 TiB Helix effective plot size with scan time of ~60 seconds. 
 
-To improve performance, an additional staging drive can be used to store the chunks produced by the Compressor, which becomes the source drive for Crispr processing.
+To improve plot performance significantly, an additional staging drive should be used to store the chunks produced by the Compressor, which becomes the source drive for Crispr processing.
 
 ## Run the Compressor
 
@@ -53,9 +53,9 @@ None of the flags are mandatory for creating plot file chunks with the Compresso
 
 Available flags are:
 
-**-d, --ddio:** disables direct I/O if used. Direct IO usage bypasses the OS caching layer. Note that using direct I/O affects the RAM usage, in a way that enabling direct I/O (which is the default setting) will require more available RAM.
+**-d, --ddio:** disables direct I/O if used. Direct IO usage bypasses the OS caching layer and improves IO performance. Note that using direct I/O (enabled is the default setting) will require more available RAM.
 
-**-a, --daio**: disables asynchronous writing (single buffer mode). In asynchronous write mode, the buffer is halved - half of it is used for writing, the other half for generating Shabal hashes at the same time. In single buffer mode, the full buffer is used for hashing, and then flushed to disk, without parallelization.
+**-a, --daio**: disables asynchronous writing. In asynchronous write mode, there are two buffers - one is used for writing, the other for generating Shabal hashes at the same time. In single buffer mode (with this option enabled), only one buffer is used for hashing and then flushed to disk - without parallelization. 
 
 **-l, --prio:** if used, Compressor will run as a low priority process (useful if an another application is running at the same time as Compressor).
 
@@ -79,7 +79,7 @@ Available flags are:
 
 **-s, --sw <start_warp>:** starting warp i.e. the lowest warp number that will be used to create the plot file chunk _(mandatory)_
 
-In order to start plotting, users have to provide minimum the numeric account ID - which identifies the miner once the mining is started and the starting warp. The plot file name will show this information as well, format is: `numeric account ID_starting warps_number of warps_shard_total shards`.
+In order to start plotting, users have to provide at least the numeric account ID - which identifies the miner once the mining is started and the starting warp. The plot file name will show this information as well, format is: `numeric account ID_starting warps_number of warps_shard_total shards`.
 
 Users should be aware that overlapping plots reduce the effective size of the plot, so they should provide plotting parameters with care. 
 
