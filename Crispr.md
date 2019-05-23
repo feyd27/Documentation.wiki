@@ -89,8 +89,8 @@ Once the Crispr completes the merge of available chunk files, it will indicate t
 
 Once the merging is done, the chunk files are no longer needed, as mining with the Conqueror will be performed on Helices or Helix arrays.
 
-An example of an Helix array, after processing chunks with Crispr is shown below.
-Note that Helix files that share the same ID (e.g. 3) are shards of a Helix distributed over 7 hard drives. This type of optimized file distribution makes a Helix array. 
+An example of an Helix array, after processing chunks with Crispr - rotating optimization - is shown below.
+Note that Helix files that share the same ID (e.g. 3) are shards of a Helix distributed over 7 hard drives. This type of optimized file distribution makes a Helix array. THis example shows an array of 7 Helix files (File ID 1 through 7). 
 
 **HDD 0: total 9663679200 Byte**
 
