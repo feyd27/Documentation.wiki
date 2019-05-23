@@ -157,7 +157,7 @@ Note that Helix files that share the same ID (e.g. 3) are shards of a Helix dist
 | 6 | 2473297182720 | Mar 11 01:55 | 17274946210831421354_55296_18432_6_8.pocc |
 | 7 | 1236648591360 | Feb 28 11:12 | 17274946210831421354_9216_9216_3_8.pocc |
 
-**HDD 5: total 9663679204**
+**HDD 5: total 9663679204 Byte**
 
 
 | File ID | Shard Size | Date/Time | File Name |
@@ -170,7 +170,7 @@ Note that Helix files that share the same ID (e.g. 3) are shards of a Helix dist
 | 6 | 2473297182720 | Mar 11 01:56 | 17274946210831421354_55296_18432_7_8.pocc |
 | 7 | 1236648591360 | Feb 28 11:15 | 17274946210831421354_9216_9216_4_8.pocc |
 
-**HDD 6: total 9666038500**
+**HDD 6: total 9666038500 Byte**
 
 
 | File ID | Shard Size | Date/Time | File Name |
