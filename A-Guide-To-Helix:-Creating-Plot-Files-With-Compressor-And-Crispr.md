@@ -3,23 +3,23 @@
 Helix is a suite of four applications designed to create and mine Helix plot files.
 The four applications that make up the suite are:
 
-**Compressor** - a plotter that creates Helix plot file chunks (warps)
+**Compressor** - a plotter that creates Helix plot files (slow) and plotfile chunks (fast)
 
-**Crispr** - an application that combines Helix warps into Helix plot files and Helix arrays
+**Crispr** - an application that combines Helix plotfile chunks into Helix plot files or Helix arrays
 
-**Conqueror** - the miner that scans Helix plot files and delivers findings to the Enigma server
+**Conqueror** - a miner that scans Helix plot files and delivers its findings to nigma server
 
-**Enigma** - a server that decodes Conqueror findings and delivers the deadline to the pool or returns it to the miner for further processing, depending on the purchased licence.
+**Enigma** - a server that decodes Conqueror findings and delivers deadline submissions to the pool or returns them to the miner for further processing, depending on the purchased licence.
 
 # The Helix Process
 
-The process of creation Helix plot files consists of two stages: creating plot file chunks and merging the chunks into Helix files or arrays.
+The fastest process of creating Helix plot files consists of two stages: creating plot file chunks and then merging the chunks into Helix files or Helix arrays.
 
 ![](https://i.imgur.com/5WLMOrx.png)
 
 A **chunk** is a small plot file, the size of which is given in **warps**. 
 One warp contains 8192 nonces of Shabal hashes, which take up 1 GiB space on hard disk. Each chunk created with the Compressor will be of N warp size.
-Once the Compressor creates all configured chunks, Crispr is used to combine the chunks into Helix plot files or Helix arrays, which can be mined using the Conqueror and Enigma. 
+Once Compressor created all configured chunks, Crispr is used to combine the chunks into Helix plot files or Helix arrays, which can be mined using Conqueror.
 
 ##### Note that even chunks can be mined, but the process of scanning and reading chunks before they're merged into Helices is extremely slow and inefficient.
 
@@ -33,13 +33,12 @@ Once the Compressor creates all configured chunks, Crispr is used to combine the
 
 #### Why can't e.g. 7z compress plot files, but Helix can?
 
-Because the Helix compression is based on a completely different principle.
-7z is a generic compressor for any data.
-The Helix compressor mechanism is for nonces only. Helix cannot compress anything else but nonces.
+Because Helix compression is based on a completely different principle.
+7z is a generic compressor for any data. Helix compressor mechanism is for nonces only. Helix cannot compress anything else but nonces.
 
 #### Will there be a Helix Format in the future that will allow even greater compression?
 
-No, compressing nonces to **double** the effective mining capacity is all that is possible.
+No, compressing nonces to **double** the effective capacity is all that is possible.
 
 #### How is PoC3 related to Helix?
 
