@@ -1,14 +1,14 @@
 ## Introduction
 
-The Compressor is the application that creates Helix plot file chunks. It uses an innovative technique of condensing hashes before storing them to a hard drive, which allows for the storage of twice as many hashes as is stored in a conventional plot file. 
+Compressor is the application that creates Helix plot file chunks. It uses an innovative technique of condensing hashes before storing them to a hard drive. This allows for the storage of twice as many hashes as stored in conventional plot files.
 
 ## Prerequisites
 
-Prior to running the Compressor, users will have to create a Burst account, the numeric ID of which is a mandatory parameter for Compressor operation. It is also the unique identifier used for Helix licensing and the account the mining revenue is awarded to.
+Prior to running Compressor, users will have to create a Burst account, the numeric ID of which is a mandatory parameter for Compressor operation. It is also the unique identifier used for Helix licensing and the account the mining revenue is awarded to.
 
 ## Installation
 
-The Compressor is available for download at the dedicated Helix page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/Helix/releases). The page currently offers 2 compiled versions of the application:
+Compressor is available for download at the dedicated Helix page of the [PoC-Consortium GitHub repository](https://github.com/PoC-Consortium/Helix/releases). The page currently offers 2 compiled versions of the application:
 
 * [compressor-0.1.0-x86_64-pc-windows-msvc.zip](https://github.com/PoC-Consortium/Helix/releases/download/1.0/compressor-0.1.0-x86_64-pc-windows-msvc.zip) for Windows systems, and
 * [compressor-0.1.0-x86_64-unknown-linux-gnu.tar.xz](compressor-0.1.0-x86_64-unknown-linux-gnu.tar.xz) for Linux systems.
@@ -30,26 +30,26 @@ Exemplary Helix hardware setup:
 
 This setup will result in 160 TB/144 TiB Helix effective plot size with scan time of ~60 seconds. 
 
-To improve plot performance significantly, an additional staging drive should be used to store the chunks produced by the Compressor, which becomes the source drive for Crispr processing.
+To improve plot performance significantly, an additional staging drive should be used to store the chunks produced by  Compressor, which becomes the source drive for Crispr processing.
 
 ## Run the Compressor
 
-The Compressor is a CLI application. To run it, users have to run the command line interface as administrators.
+Compressor is a CLI application. To run it, users have to run the command line interface as administrators.
 On Windows systems, the command prompt is run by clicking the Windows button in the task bar, typing "cmd" and clicking the "Command Prompt". To run the command prompt as an administrator, Windows users should right click the Command Prompt icon and select "Run as administrator".
 
 ![](https://i.imgur.com/52YUfnU.png)
 
 ## Configuration
 
-To run the Compressor in the CLI, users should navigate to the location where the executable file is stored and run the application by typing `compressor`.
+To run Compressor in the CLI, users should navigate to the location where the executable file is stored and run the application by typing `compressor`.
 
 ![Compressor main window](https://i.imgur.com/dYq43RE.png)
 
-Once the Compressor is running, a list of flags and options will be displayed to the user, which are used to configure the creation of Helix chunks.
+Once Compressor is running, a list of flags and options will be displayed to the user, which are used to configure the creation of Helix chunks.
 
 ### Flags
 
-None of the flags are mandatory for creating plot file chunks with the Compressor.
+None of the flags are mandatory for creating plot file chunks with Compressor.
 
 Available flags are:
 
@@ -59,7 +59,7 @@ Available flags are:
 
 **-l, --prio:** if used, Compressor will run as a low priority process (useful if an another application is running at the same time as Compressor).
 
-**-e, --escalate:** setting this flag will enable the Compressor to use all RAM memory available on the system.
+**-e, --escalate:** setting this flag will escalated Compressor's Ram usage. This is will speed-up multi-drive-plotting.
 
 **-q, --quiet:** runs Compressor in non-verbose mode (without showing non-critical messages in the CLI).
 
@@ -108,7 +108,7 @@ If the option is omitted, Compressor will use all available memory.
 **-t, --tune <wks-override>:** overrides the gpu workgroup size setting
 
 GPU settings are provided in the following format: `-g 0:0:0` where the first parameter represents platform ID, the second the device ID and the third represents the number of cores to use for plotting. In case the third GPU parameter is set to 0, all cores will be used. The Compressor allows for more than one GPUs to be configured for usage. To add the second GPU, provide an another `-g 0:1:0` setting with proprietary parameters.
-Using GPUs for plotting increases the memory requirements. In case the maximum memory to use parameter hasn't been set, Compressor will use all available RAM for plotting. In case the available RAM memory is insufficient, the Compressor will display a notice.
+Using GPUs for plotting increases the memory requirements. In case the maximum memory to use parameter hasn't been set, Compressor will use all available RAM for plotting. In case the available RAM memory is insufficient, Compressor will display a notice.
 
 ## Plotting
 
@@ -127,7 +127,7 @@ In case the user provides parameters that are not supported by available resourc
 
 ![Wrong configuration](https://i.imgur.com/AWssREr.png)
 
-Once a viable and valid configuration is passed on to the Compressor, the plotting process will start.
+Once a viable and valid configuration is passed on to Compressor, the plotting process will start.
 Users will be shown an indication of how long the each stage of the process is estimated to last, as well as output file names and number.
 
 ![](https://i.imgur.com/1BMoXOV.png)
