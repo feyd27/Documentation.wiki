@@ -5,7 +5,7 @@ This document describes the features available in Aggregator version 1.2.x.
 
 A miner proxy is an application used to forward nonces from plot files mined on different machines to the configured pool or wallet (in case of solo mining). Note that in case the Aggregator is used, all miners have to be configured to submit nonces to the Aggregator, instead of submitting them to the pool or wallet.
 
-Dual chain PoC mining is supported as of Aggregator version 1.2.0.
+Dual chain PoC mining is supported as of Aggregator version 1.2.0. 
 
 ## Prerequisites
 
@@ -37,6 +37,23 @@ The configuration file contains default settings that will produce the screen sh
 
 ## Configuration
 
+The user should provide all configuration parameters to the config.yaml file.
+
+### Aggregator Configuration
+
+`listenAddr:` The address the proxy listens to
+`scanTime:`
+`displayMiners:`
+
+
+
+### Primary And Secondary Chain Configuration
+
+### Additional Information
+
+### Logging
+
+### Aggregator Protection
 
 
 
