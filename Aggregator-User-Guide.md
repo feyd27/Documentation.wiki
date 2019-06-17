@@ -1,19 +1,11 @@
-| | SELECT | |
-|:---: | :---: |:---:|
-| **BEST CAT** | **or** | **SERIOUS CAT** |
-| ![Best Cat](https://i.imgur.com/t6gaMPE.jpg) | |![Serious Cat](https://i.imgur.com/e8oetbS.jpg)|
+# Aggregator User Guide  <img align="right" width="200" height="200" src="https://i.imgur.com/mOVHZId.png">
 
-
-
-# Best Cat's Illustrated Aggregator User Guide With Pictures!!!!!
-
-
-# Seriouscat's Aggregator User Guide  <img align="right" width="200" height="200" src="https://i.imgur.com/mOVHZId.png">
-
-The Aggregator is a Burstcoin miner proxy for Linux/Unix/Windows/MacOS. It is released under the XXX license. 
-This document describes the features available in Aggregator version 1.0.0.
+The Aggregator is a [Proof of capacity](https://en.wikipedia.org/wiki/Proof_of_space) miner proxy for Linux/Unix/Windows. It has been conceived and developed by the Proof of Capacity Consortium and is released under [GNU General Public License v3.0](https://github.com/PoC-Consortium/aggregator/blob/master/LICENSE).
+This document describes the features available in Aggregator version 1.2.x.
 
 A miner proxy is an application used to forward nonces from plot files mined on different machines to the configured pool or wallet (in case of solo mining). Note that in case the Aggregator is used, all miners have to be configured to submit nonces to the Aggregator, instead of submitting them to the pool or wallet.
+
+Dual chain PoC mining is supported as of Aggregator version 1.2.0.
 
 ## Prerequisites
 
@@ -25,28 +17,29 @@ The Aggreagtor is distributed as an executable. The source code is also availabl
 
 The Aggregator executable can be downloaded from the [PoCC GitHub repository](https://github.com/PoC-Consortium):
 
-* Linux: [aggregator-1.0.0-x86_64-linux.tar.gz](https://github.com/PoC-Consortium/aggregator/releases/download/1.0.0/aggregator-1.0.0-x86_64-linux.tar.gz)
+* Linux: [aggregator-1.2.0-x86_64-linux.tar.gz](https://github.com/PoC-Consortium/aggregator/releases/download/v.1.2.0/aggregator-1.2.0-x86_64-linux.tar.gz)
 
-* MacOS: [aggregator-1.0.0-x86_64-pc-apple-darwin.tar.gz](https://github.com/PoC-Consortium/aggregator/releases/download/1.0.0/aggregator-1.0.0-x86_64-pc-apple-darwin.tar.gz)
+* Windows: [aggregator-1.2.2-x86_64-pc-windows.zip](https://github.com/PoC-Consortium/aggregator/releases/download/1.2.2/aggregator-1.2.2-x86_64-pc-windows.zip)
 
-* Windows: [aggregator-1.0.0-x86_64-pc-windows.zip](https://github.com/PoC-Consortium/aggregator/releases/download/1.0.0/aggregator-1.0.0-x86_64-pc-windows.zip)
+After the file has been downloaded, users should unpack the archive, which contains the executable and the configuration file. In order for Aggregator to work, the executable and the configuration file have to be stored in the same directory.
 
-After the file has been downloaded, users should unpack the archive and find the executable file.
+The configuration file is given in [YAML](https://en.wikipedia.org/wiki/YAML) format, a human-readable data serialization language.
 
 ## Aggregator Usage
 
 The Aggregator is a command line interface application. In order to run the application, users should start the Command Prompt, navigate to the directory where the executable has been stored and run the application by typing:
 
-`aggregator -?` or `aggregator -h` or `aggreagtor -help`
+`aggregator`
 
-As an alternative to the hyphened notation of the flag, the `/` can be used as a character preceding the flag (e.g. `aggregator /h`).
-Note: running Aggregator without providing any of the flags (e.g. `aggregator` will lead to an error).
+![](https://i.imgur.com/iuOzpcD.png)
 
-After starting the Aggregator with `-?` flag, users will be shown all available options for Aggregator.
+The configuration file contains default settings that will produce the screen shown above.
 
-![](https://i.imgur.com/62qaX7w.png)
+## Configuration
 
-## Application Options
+
+
+
 
 Options (flags and their arguments) that will be used by the Aggregator have to be provided as a single line:
 
