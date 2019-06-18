@@ -33,15 +33,15 @@ The configuration file contains default settings that will produce the screen sh
 
 ## Configuration
 
-The user should provide all configuration parameters to the config.yaml file.
+The user should provide all configuration parameters to the config.yaml file. Configuration parameters are grouped into sections
 
 ### Aggregator Configuration
 
-`listenAddr:` `"127.0.0.1:7777"` The address the proxy listens to.
+`listenAddr:` `"127.0.0.1:7777"` The address the proxy listens to i.e. the address the connected miner(s) should submit deadlines to.
 
-`scanTime:` `20` The maximum allowed scan time for plots in seconds. The parameter serves to prevent collisions in case of dual chain mining, by stopping the scanning process a 
+`scanTime:` `20` The maximum allowed scan time for plots in seconds. The parameter serves to prevent collisions in case of dual chain mining, by stopping the scanning process after the expiry of the time set. 
 
-`displayMiners:`
+`displayMiners:` `true/false` If set to `true`, it will display miner information at the beginning of each round. If set to `false` no miner information will be displayed.
 
 
 
