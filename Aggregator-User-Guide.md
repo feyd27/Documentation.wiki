@@ -43,9 +43,9 @@ The user should provide all configuration parameters to the config.yaml file. Co
 
 `displayMiners:` `true/false` If set to `true`, it will display miner information at the beginning of each round. If set to `false` no miner information will be displayed.
 
-
-
 ### Primary And Secondary Chain Configuration
+
+
 
 ### Additional Information
 
