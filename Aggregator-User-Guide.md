@@ -33,7 +33,7 @@ The configuration file contains default settings that will produce the screen sh
 
 ## Configuration
 
-The user should provide all configuration parameters to the config.yaml file. Configuration parameters are grouped into sections
+The user should provide all configuration parameters to the config.yaml file. 
 
 ### Aggregator Configuration
 
