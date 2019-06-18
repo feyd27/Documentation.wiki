@@ -7,10 +7,6 @@ A miner proxy is an application used to forward nonces from plot files mined on 
 
 Dual chain PoC mining is supported as of Aggregator version 1.2.0. 
 
-## Prerequisites
-
-The system where the Aggregator will run needs to have a web server running, in order to accept nonces submitted by miners to the proxy.
-
 ## Installation
 
 The Aggreagtor is distributed as an executable. The source code is also available for users who wish to compile it themselves.
@@ -41,8 +37,10 @@ The user should provide all configuration parameters to the config.yaml file.
 
 ### Aggregator Configuration
 
-`listenAddr:` The address the proxy listens to
-`scanTime:`
+`listenAddr:` `"127.0.0.1:7777"` The address the proxy listens to.
+
+`scanTime:` `20` The maximum allowed scan time for plots in seconds. The parameter serves to prevent collisions in case of dual chain mining, by stopping the scanning process a 
+
 `displayMiners:`
 
 
