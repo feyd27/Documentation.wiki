@@ -33,19 +33,33 @@ The configuration file contains default settings that will produce the screen sh
 
 ## Configuration
 
-The user should provide all configuration parameters to the config.yaml file. 
+The user should provide all Aggregator configuration parameters to the config.yaml file that comes with the executable and configure all their miners to submit deadlines to the Aggregator.
 
 ### Aggregator Configuration
 
-`listenAddr:` `"127.0.0.1:7777"` The address the proxy listens to i.e. the address the connected miner(s) should submit deadlines to.
+* `listenAddr:` `"127.0.0.1:7777"` The address the proxy listens to i.e. the address the connected miner(s) should submit deadlines to.
 
-`scanTime:` `20` The maximum allowed scan time for plots in seconds. The parameter serves to prevent collisions in case of dual chain mining, by stopping the scanning process after the expiry of the time set. 
+* `scanTime:` `20` The maximum allowed scan time for plots in seconds. The parameter serves to prevent collisions in case of dual chain mining, by stopping the scanning process after the expiry of the set time on the secondary chain, in case a block appears on the primary mined chain. 
 
-`displayMiners:` `true/false` If set to `true`, it will display miner information at the beginning of each round. If set to `false` no miner information will be displayed.
+* `displayMiners:` `true/false` If set to `true`, it will display miner information at the beginning of each round. If set to `false` no miner information will be displayed.
+
+![](https://i.imgur.com/SSWFpRh.png)
 
 ### Primary And Secondary Chain Configuration
 
+The configuration of the chains that are mined should be set up in accordance with the mining setup - single or dual chain. In case the user mines one blockchain, the set of parameters referring to the secondary chain can be omitted (commented out by preceding every line in the configuration with a `#` or deleted) from the configuration file.
 
+* `primarySubmitURL:`/`secondarySubmitURL:` `"http://50-50-pool.burst.cryptoguru.org:8124"` The setting refers to the pool or wallet URL where the deadlines should be submitted to by the Aggregator. Note that both the protocol (`http`, `https` or `wss`) as well as the port number have to be provided.
+
+* `primaryTargetDeadline:`/`secondaryTargetDeadline:` `31536000` The target deadline in seconds.
+
+* `primaryPassphrase:`/`secondaryPassphrase:` `""` The passphrase for solo mining. In case one is provided, it will overwrite the one set in the miner. In case the setting is left blank, the passphrase provided in the miner will be forwarded.
+
+* `primaryIpForwarding:`/`secondaryIpForwarding:` `false/true` sets the `X-Forwarded-For` header
+
+* `primaryIgnoreWorseDeadlines:`/`secondaryIgnoreWorseDeadlines:` `true/false` If set to `true` if a shorter deadline has already been found, the deadline will be ignored. 
+
+* `primaryAccountKey:`/`secondaryAccountKey:` `""` In case a mining pool requires an account key to be provided, provide the pertinent key between double quotes.
 
 ### Additional Information
 
