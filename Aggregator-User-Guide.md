@@ -29,6 +29,10 @@ The Aggregator is a command line interface application. In order to run the appl
 
 ![](https://i.imgur.com/iuOzpcD.png)
 
+The operation of the Aggregator to which an instance of Scavenger 1.7.8 is sending deadlines is shown in the image below:
+
+![](https://i.imgur.com/ku38f9u.png)
+
 The configuration file contains default settings that will produce the screen shown above.
 
 ## Configuration
@@ -77,48 +81,25 @@ The section is not mandatory for Aggregator operation. It offers just one config
 
 ### Aggregator Protection
 
+The section of the config.yaml file that offers the configuration of Aggregator protection is mandatory for the operation of the proxy application. The protection settings are important as a preventive actions against DDoS attacks.
+
+* `minersPerIP:` `100` Sets the number of miners that are allowed to communicate with a single IP address the Aggregator listens to.
+
+* `rateLimit:` `45` Defines the maximum requests per seconds the Aggregator will consider per IP.
+
+* `burstRate:` `10` Sets the size of the queued requests the Aggregator will consider.
+
+* `lieDetector:` `false/true` If set to `true`, it will ignore all requests from the miner for 15 minutes if a false deadline has been sent to the proxy. 
+
+The rate limit and the burst rate are settings in a common context. In case the rate limit is set to 10 - it implies that the Aggregator will consider 10 requests per IP address in a second. The setting of 10 implies that one request is received every 100ms (1000ms/10=100ms). In case the requests don't arrive in equal intervals (e.g. the second request arrives 30ms after the first request), the incoming requests are queued, and processed after the expiration of the uniform interval - in this example this would mean that the second, queued, request would be processed after the expiration of 100ms after the first request was received by the proxy.
 
 
 
-Options (flags and their arguments) that will be used by the Aggregator have to be provided as a single line:
+## Compiling The Aggregator
 
-`aggregator -flag1 agrument 1 -flag2 argument2 ... -flagN argumentN`
-
-* Miners allowed per IP is a flag that limits the number of miners that can communicate with the Aggregator that share the same IP. The flag is not required. In case it is not set, the number of miners per IP is unlimited.
-
-Notation: `-m` or `-miners-per-ip`. The argument is an integer number, e.g. `3`.
-
-* URL where the nonces are submitted to is the URL of the pool or the wallet (for solo miners) where the nonces are submitted to by miners. This is a mandatory input. 
-
-Notation: `-u` or `submit-url`. The argument is the URL of the pool/wallet - including the protocol type, e.g. `http://0-100.burst-team.us:8080`.
-
-* The address which the Aggregator proxy listens to - this is the URL and the port number of the web server where miners submit their nonces to.
-
-Notation: `-l` or `-listen-address`. The argument is provided as an URL (including the protocol) and port number, e.g. `http://127.0.0.1:8080`.
-
-* Certificate file for TLS (transport layer security) is a flag that points to the location of the certificate file in case the communication with the server is encrypted (e.g. runs on https).
-
-Notation: `-c` or `cert-file. The argument is the path to the location of the certificate file,e.g. `C:\certificates\cert1.pfx`.
-
-* Key file for TLS (transport layer security) is a flag that points to the location of the key needed for communication with the server, in case public key encryption is used.
-
-Notation: `-k` or `-key-file`. The argument is the path to the location of the public key file,e.g. `C:\pubkeys\key.pub`.
-
-Depending on the configuration and the means of server communication, a confguration line for Aggregator can be:
-
-`aggregator -u http://0-100.burst-team,us:8080 -l http://127.0.0.1:9080 -m 5`
-
-The above line instructs Aggregator to submit nonces collected at `http://127.0.0.1:9080` to `http://0-100.burst-team,us:8080` from no more than `5` miners.
-
-## Compiling Aggregator
-
-In order to compile Aggregator from the source code available as [a .zip archive](https://github.com/PoC-Consortium/aggregator/archive/1.0.0.zip) or as a [a .tar.gz archive](https://github.com/PoC-Consortium/aggregator/archive/1.0.0.tar.gz), it's required to have Go version 1.11 or higher installed on the system. To install Go and configure the environment, users should refer to the [Go Programming Language](https://golang.org/) website.
+In order to compile Aggregator from the source code available as [a .zip archive](https://github.com/PoC-Consortium/aggregator/archive/1.2.2.zip) or as a [a .tar.gz archive](https://github.com/PoC-Consortium/aggregator/archive/1.2.2.tar.gz), it's required to have Go version 1.11 or higher installed on the system. To install Go and configure the environment, users should refer to the [Go Programming Language](https://golang.org/) website.
 To compile the application, use:
 
 `go build`
 
 The compiled binary is run as described above.
-
-
-
-
