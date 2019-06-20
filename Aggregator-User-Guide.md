@@ -63,7 +63,17 @@ The configuration of the chains that are mined should be set up in accordance wi
 
 ### Additional Information
 
+The additional information is not a mandatory section of the Aggregator configuration. It offers the setting of two parameters:
+
+* `minerName:` `"Aggregator"` An arbitrary string that will be sent to the mining pool.
+
+* `minerAlias:` `""` An arbitrary string, which, if set is the miner alias.
+
 ### Logging
+
+The section is not mandatory for Aggregator operation. It offers just one configuration option:
+
+* `fileLogging:` `false/true` Enable logging by setting the option to `true` or disable it by setting it to `false`. If the option is set to `true`, Aggregator will create a `log.txt` file to store application logs.
 
 ### Aggregator Protection
 
