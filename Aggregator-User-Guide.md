@@ -29,11 +29,13 @@ The Aggregator is a command line interface application. In order to run the appl
 
 ![](https://i.imgur.com/iuOzpcD.png)
 
+The configuration file contains default settings that will produce the screen shown above.
+
 The operation of the Aggregator to which an instance of Scavenger 1.7.8 is sending deadlines is shown in the image below:
 
 ![](https://i.imgur.com/ku38f9u.png)
 
-The configuration file contains default settings that will produce the screen shown above.
+
 
 ## Configuration
 
