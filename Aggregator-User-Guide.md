@@ -79,7 +79,7 @@ The additional information is not a mandatory section of the Aggregator configur
 
 The section is not mandatory for Aggregator operation. It offers just one configuration option:
 
-* `fileLogging:` `false/true` Enable logging by setting the option to `true` or disable it by setting it to `false`. If the option is set to `true`, Aggregator will create a `log.txt` file to store application logs.
+* `fileLogging:` `false/true` Enable logging by setting the option to `true` or disable it by setting it to `false`. If the option is set to `true`, Aggregator will create a `log.txt` file to store application logs. In case the logging is turned on, all application outputs shown in the CLI will be written to a text file.
 
 ### Aggregator Protection
 
